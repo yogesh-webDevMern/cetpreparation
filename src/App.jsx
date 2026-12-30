@@ -49,6 +49,12 @@ body{background:#07061a;color:#f4f2ff;font-family:'Anek Devanagari',system-ui,sa
 .land{position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,#c98a45 0 38%,#8a5a35 39% 62%,#3a2a68 63%);box-shadow:0 0 60px #b98bff}
 .tag{position:absolute;margin:-24px 0 0 -26px;width:52px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;line-height:1}
 .tag small{font-size:11px;background:#07061a;border-radius:9px;padding:1px 6px;margin-top:3px}
+.book{perspective:900px;display:grid;min-height:120px}
+.leaf{display:grid;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1.2)}
+.book:hover .leaf{transform:rotateX(8deg) translateY(-6px)}
+.book .leaf.on{transform:rotateY(180deg)}
+.side{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;box-shadow:0 10px 0 rgba(0,0,0,.5)}
+.rear{transform:rotateY(180deg);color:#07061a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
 `;
 const tilt = (e) => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; e.currentTarget.style.transform = `perspective(700px) rotateX(${-y * 18}deg) rotateY(${x * 18}deg)`; };
@@ -171,6 +177,175 @@ function Kingdom({ open, stats, right, total }) {
   );
 }
 
+const SAMVIDHAN = {
+"भाग":`भाग 1|संघ और उसका राज्यक्षेत्र (अनु. 1–4)
+भाग 2|नागरिकता (5–11)
+भाग 3|मौलिक अधिकार (12–35)
+भाग 4|नीति निदेशक तत्व (36–51)
+भाग 4क|मौलिक कर्तव्य (51A)
+भाग 5|संघ सरकार (52–151)
+भाग 6|राज्य सरकार (152–237)
+भाग 7|निरसित, 7वें संशोधन से (238)
+भाग 8|संघ राज्य क्षेत्र (239–242)
+भाग 9|पंचायतें (243–243O)
+भाग 9क|नगरपालिकाएँ (243P–243ZG)
+भाग 9ख|सहकारी समितियाँ (243ZH–243ZT)
+भाग 10|अनुसूचित और जनजातीय क्षेत्र (244–244A)
+भाग 11|संघ-राज्य सम्बन्ध (245–263)
+भाग 12|वित्त, सम्पत्ति, संविदा और वाद (264–300A)
+भाग 13|व्यापार, वाणिज्य और समागम (301–307)
+भाग 14|संघ और राज्यों की सेवाएँ (308–323)
+भाग 14क|अधिकरण (323A–323B)
+भाग 15|निर्वाचन (324–329A)
+भाग 16|कुछ वर्गों के विशेष उपबंध (330–342A)
+भाग 17|राजभाषा (343–351)
+भाग 18|आपात उपबंध (352–360)
+भाग 19|प्रकीर्ण (361–367)
+भाग 20|संविधान संशोधन (368)
+भाग 21|अस्थायी, संक्रमणकालीन, विशेष उपबंध (369–392)
+भाग 22|संक्षिप्त नाम, प्रारम्भ, हिन्दी पाठ, निरसन (393–395)`,
+"अनुसूचियाँ":`अनुसूची 1|राज्य और संघ राज्य क्षेत्र
+अनुसूची 2|प्रमुख पदों के वेतन-भत्ते
+अनुसूची 3|शपथ और प्रतिज्ञान के प्रारूप
+अनुसूची 4|राज्यसभा की सीटों का आवंटन
+अनुसूची 5|अनुसूचित क्षेत्र और जनजातियों का प्रशासन
+अनुसूची 6|असम, मेघालय, त्रिपुरा, मिजोरम के जनजातीय क्षेत्र
+अनुसूची 7|संघ, राज्य और समवर्ती सूची
+अनुसूची 8|भाषाएँ (अभी 22)
+अनुसूची 9|भूमि सुधार आदि कानून; पहला संशोधन, 1951
+अनुसूची 10|दल-बदल कानून; 52वाँ संशोधन, 1985
+अनुसूची 11|पंचायतों के 29 विषय; 73वाँ संशोधन
+अनुसूची 12|नगरपालिकाओं के 18 विषय; 74वाँ संशोधन`,
+"अनुच्छेद":`1|भारत राज्यों का संघ
+2|नए राज्य का प्रवेश या स्थापना
+3|राज्यों का निर्माण, सीमा व नाम बदलना
+5|संविधान के प्रारम्भ पर नागरिकता
+11|नागरिकता पर संसद की शक्ति
+12|राज्य की परिभाषा
+13|मौलिक अधिकार विरोधी विधियाँ
+14|विधि के समक्ष समता
+15|धर्म, जाति, लिंग आदि पर भेदभाव निषेध
+16|लोक नियोजन में अवसर की समता
+17|अस्पृश्यता का अंत
+18|उपाधियों का अंत
+19|वाक् व अन्य स्वतंत्रताएँ
+20|अपराध दोषसिद्धि में संरक्षण
+21|प्राण और दैहिक स्वतंत्रता
+21A|शिक्षा का अधिकार
+22|गिरफ्तारी और निरोध से संरक्षण
+23|मानव दुर्व्यापार व बेगार निषेध
+24|कारखानों में बाल श्रम निषेध
+25|धर्म की स्वतंत्रता
+29|अल्पसंख्यक हितों का संरक्षण
+30|अल्पसंख्यकों के शिक्षण संस्थान
+32|संवैधानिक उपचार
+39A|निःशुल्क कानूनी सहायता
+40|ग्राम पंचायतों का संगठन
+44|समान नागरिक संहिता
+45|6 वर्ष तक के बच्चों की देखभाल व शिक्षा
+48A|पर्यावरण संरक्षण
+50|कार्यपालिका से न्यायपालिका का पृथक्करण
+51|अन्तरराष्ट्रीय शांति
+51A|मौलिक कर्तव्य
+52|भारत का राष्ट्रपति
+61|राष्ट्रपति पर महाभियोग
+63|भारत का उपराष्ट्रपति
+72|राष्ट्रपति की क्षमादान शक्ति
+74|मंत्रिपरिषद
+75|मंत्रियों सम्बन्धी उपबंध
+76|महान्यायवादी
+79|संसद का गठन
+80|राज्यसभा की संरचना
+81|लोकसभा की संरचना
+93|लोकसभा अध्यक्ष व उपाध्यक्ष
+108|संयुक्त बैठक
+110|धन विधेयक की परिभाषा
+112|वार्षिक वित्तीय विवरण (बजट)
+123|राष्ट्रपति का अध्यादेश
+124|सर्वोच्च न्यायालय
+129|SC अभिलेख न्यायालय
+143|राष्ट्रपति का SC से परामर्श
+148|नियंत्रक-महालेखापरीक्षक
+153|राज्यों के राज्यपाल
+155|राज्यपाल की नियुक्ति
+161|राज्यपाल की क्षमादान शक्ति
+163|राज्य मंत्रिपरिषद
+164|मुख्यमंत्री व मंत्रियों की नियुक्ति
+165|महाधिवक्ता
+167|मुख्यमंत्री के कर्तव्य
+169|विधान परिषद का सृजन या अंत
+170|विधान सभा की संरचना
+171|विधान परिषद की संरचना
+200|विधेयकों पर राज्यपाल की अनुमति
+202|राज्य का बजट
+213|राज्यपाल का अध्यादेश
+214|राज्यों के उच्च न्यायालय
+226|उच्च न्यायालय की रिट शक्ति
+233|जिला न्यायाधीश की नियुक्ति
+243A|ग्राम सभा
+243D|पंचायतों में आरक्षण
+243G|पंचायतों की शक्तियाँ
+243I|राज्य वित्त आयोग
+243K|पंचायत निर्वाचन
+246|सूचियों के अनुसार विधायी शक्ति
+249|राज्य सूची पर संसद (राज्यसभा संकल्प)
+262|अन्तरराज्यीय जल विवाद
+263|अन्तरराज्य परिषद
+265|विधि के बिना कर नहीं
+266|संचित निधि
+267|आकस्मिकता निधि
+279A|GST परिषद
+280|वित्त आयोग
+300A|सम्पत्ति का अधिकार
+312|अखिल भारतीय सेवाएँ
+315|लोक सेवा आयोग
+324|निर्वाचन आयोग
+326|वयस्क मताधिकार
+338|अनुसूचित जाति आयोग
+338A|अनुसूचित जनजाति आयोग
+338B|पिछड़ा वर्ग आयोग
+343|संघ की राजभाषा
+351|हिन्दी के विकास का निर्देश
+352|राष्ट्रीय आपातकाल
+356|राष्ट्रपति शासन
+360|वित्तीय आपातकाल
+368|संविधान संशोधन`};
+
+function Mahal() {
+  const [tab, setTab] = useState("अनुच्छेद");
+  const [find, setFind] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const [open, setOpen] = useState({});
+  const rows = SAMVIDHAN[tab].split("\n").map((r) => r.split("|")).filter((r) => r.join(" ").toLowerCase().includes(find.trim().toLowerCase()));
+  const hue = { "भाग": "#38d9ff", "अनुसूचियाँ": "#ffb02e", "अनुच्छेद": "#34f5a4" }[tab];
+  return (
+    <section style={{ "--c": hue }}>
+      <div className="grid grid-cols-3 gap-3 my-4">
+        {Object.keys(SAMVIDHAN).map((k) => (
+          <button key={k} onClick={() => { setTab(k); setOpen({}); setFind(""); }} className={"btn rounded-2xl py-3 font-bold border " + (k === tab ? "text-[#07061a]" : "glass")} style={k === tab ? { background: hue } : {}}>{k}<div className="text-sm">{SAMVIDHAN[k].split("\n").length}</div></button>
+        ))}
+      </div>
+      {tab === "अनुसूचियाँ" && <p className="holo rounded-2xl p-3 mb-3">💡 <b>ट्रिक: TEARS OF OLD PM</b> (क्रम से 1 से 12): Territory, Emoluments, Affirmation, Rajya Sabha, Scheduled areas, Other tribal areas, Federal lists, Official languages, Land reforms, Defection, Panchayat, Municipality</p>}
+      <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="खोजें: 21, पंचायत, आपात..." aria-label="खोजें" className="w-full rounded-full px-5 py-3 glass" />
+      <button onClick={() => { setShowAll(!showAll); setOpen({}); }} className="btn glass rounded-full px-4 py-2 my-3">{showAll ? "🙈 परीक्षा मोड (उत्तर छुपाएँ)" : "👀 सारे उत्तर दिखाएँ"}</button>
+      <div className={"grid gap-4 " + (tab === "अनुच्छेद" ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2")}>
+        {rows.map(([n, text], i) => {
+          const on = showAll ? !open[n] : !!open[n];
+          return (
+            <button key={tab + n} onClick={() => setOpen({ ...open, [n]: !open[n] })} className="book rise" style={{ animationDelay: Math.min(i, 20) * 0.03 + "s" }}>
+              <span className={"leaf " + (on ? "on" : "")}>
+                <span className="side holo"><b className="text-2xl" style={{ color: hue }}>{tab === "अनुच्छेद" ? "अनु. " + n : n}</b><small className="opacity-60">पलटने के लिए दबाएँ</small></span>
+                <span className="side rear" style={{ background: hue }}><small>{tab === "अनुच्छेद" ? "अनु. " + n : n}</small><b>{text}</b></span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {rows.length === 0 && <p className="p-4">कोई परिणाम नहीं मिला।</p>}
+    </section>
+  );
+}
+
 export default function App() {
   const [sub, setSub] = useState(null);
   const [mode, setMode] = useState(0);
@@ -178,10 +353,12 @@ export default function App() {
   const [pos, setPos] = useState(0);
   const [ans, setAns] = useState(load);
   const [streak, setStreak] = useState(0);
+  const [mahal, setMahal] = useState(false);
   useEffect(() => { try { localStorage.setItem("kathan", JSON.stringify(ans)); } catch (e) {} }, [ans]);
 
   const color = sub ? THEME[sub][0] : "#8b7bff";
   const open = (s, m = 0) => {
+    setMahal(false);
     const all = flatten(s);
     let list = m === "wrong" ? all.filter((x) => load()[x.id] && load()[x.id] !== x.q[2]) : all.filter((x) => x.i === m);
     const first = list.findIndex((x) => !load()[x.id]);
@@ -194,7 +371,7 @@ export default function App() {
   useEffect(() => {
     const key = (e) => {
       const k = "abcd".indexOf(e.key.toLowerCase());
-      if (item && k >= 0) pick(OPT[k][0]);
+      if (!mahal && item && k >= 0) pick(OPT[k][0]);
       if (e.key === "ArrowRight") setPos((p) => Math.min(p + 1, queue.length - 1));
       if (e.key === "ArrowLeft") setPos((p) => Math.max(p - 1, 0));
     };
@@ -224,6 +401,7 @@ export default function App() {
             <div><b className="text-3xl text-[#34f5a4]">{t.right}</b><p>सही</p></div>
             <div><b className="text-3xl text-[#ffe44d]">{pct.toFixed(0)}%</b><p>स्कोर (लक्ष्य 60%)</p></div>
           </div>
+          <button onClick={() => { open("राजव्यवस्था"); setMahal(true); }} className="btn holo w-full rounded-3xl p-5 my-3 text-2xl font-bold">📜 संविधान महल<div className="text-base opacity-70">भाग · अनुसूचियाँ · अनुच्छेद</div></button>
           <Kingdom open={open} stats={stats} right={t.right} total={every.length} />
           <Carousel open={open} stats={stats} />
         </div>
@@ -236,6 +414,13 @@ export default function App() {
             <b className="text-2xl" style={{ color }}>{THEME[sub][1]} {sub}</b>
             <span className="glass rounded-full px-3 py-2">🔥 {streak}</span>
           </div>
+          {sub === "राजव्यवस्था" && (
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              <button onClick={() => setMahal(false)} className={"btn rounded-2xl py-3 font-bold border " + (mahal ? "glass" : "bg-white text-[#07061a]")}>❓ कथन प्रश्न</button>
+              <button onClick={() => setMahal(true)} className={"btn rounded-2xl py-3 font-bold border " + (mahal ? "bg-white text-[#07061a]" : "glass")}>📜 संविधान महल</button>
+            </div>
+          )}
+          {mahal ? <Mahal /> : (<>
           <div className="flex gap-2 overflow-x-auto py-4">
             {DATA[sub].map((c, i) => (
               <button key={c.n} onClick={() => open(sub, i)} className="btn shrink-0 rounded-full px-4 py-1 border" style={mode === i ? { background: color, color: "#07061a", borderColor: color } : { borderColor: color }}>{c.n}</button>
@@ -271,6 +456,8 @@ export default function App() {
               </div>
             </div>
           )}
+
+          </>)}
 
           <h2 className="text-2xl font-bold mt-10" style={{ color }}>📅 महत्वपूर्ण तारीखें</h2>
           <div className="flex gap-4 overflow-x-auto py-6">
