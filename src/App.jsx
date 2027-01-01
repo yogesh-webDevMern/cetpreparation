@@ -84,6 +84,50 @@ h1,h2,h3{font-family:'Yatra One',serif}
 .dia{perspective:800px;padding:14px 0}
 .slab{flex:1;max-width:230px;border-radius:14px;padding:10px 8px;text-align:center;font-weight:800;color:#fff;border:2px solid var(--gold);transform:rotateX(18deg);box-shadow:0 9px 0 rgba(0,0,0,.55),0 18px 20px rgba(0,0,0,.4)}
 .pipe{width:5px;height:24px;margin:4px auto;background:linear-gradient(#f6c453,#8a5a12);border-radius:3px}
+.pow{overflow:hidden;height:84px;position:relative;margin:10px 0;border-bottom:6px solid #8a5a12;background:repeating-linear-gradient(90deg,#f6c453 0 4px,transparent 4px 18px) bottom/100% 4px no-repeat}
+.run{position:absolute;bottom:8px;display:flex;gap:6px;width:max-content;animation:ride 16s linear infinite}
+@keyframes ride{from{left:-620px}to{left:100%}}
+.coach{position:relative;width:116px;height:56px;border-radius:10px 10px 4px 4px;background:linear-gradient(#8c1c4a 55%,#f6c453 55% 62%,#5a0f2e 62%);border:2px solid var(--gold);text-align:center;transform:perspective(300px) rotateY(-12deg);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.coach b{display:block;font-size:9px;color:#ffe9a3;margin-top:8px;white-space:nowrap}
+.engine{width:78px;border-radius:10px 34px 4px 4px}
+.roof{position:absolute;top:-9px;left:6px;right:6px;height:9px;border-radius:50% 50% 0 0;background:#f6c453}
+.win{display:flex;justify-content:center;gap:8px;padding-top:6px}
+.win i{width:15px;height:20px;border-radius:9px 9px 2px 2px;background:#ffe9a3;box-shadow:0 0 10px #ffd76a}
+.wheel{position:absolute;bottom:-10px;left:12px;width:18px;height:18px;border-radius:50%;border:3px solid #f6c453;background:conic-gradient(#222 25%,#888 0 50%,#222 0 75%,#888 0);animation:roll .8s linear infinite}
+.wheel.r{left:auto;right:12px}
+@keyframes roll{to{rotate:360deg}}
+.ticket{position:relative;border-left:10px dashed #8c1c4a}
+.stop{display:block;font-size:.85rem;color:#8c1c4a}
+.rail{position:relative;height:38px;border-bottom:4px dashed var(--gold);margin-bottom:8px}
+.rail span{position:absolute;bottom:0;font-size:28px;transition:left .5s;scale:-1 1}
+.journey{position:relative;height:250px;overflow:hidden;border-radius:34px;border:5px solid var(--gold);box-shadow:0 12px 0 var(--edge),0 24px 40px rgba(0,0,0,.6);margin:14px 0 22px}
+.scenery{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#2b1b5e,#b8336a 45%,#ff9e4f 72%,#ffd27a)}
+.sunball{position:absolute;right:14%;top:16%;width:58px;height:58px;border-radius:50%;background:#fff0b3;box-shadow:0 0 50px 20px rgba(255,214,110,.7)}
+.strip{position:absolute;bottom:0;left:0;height:70%;display:flex;width:1600px;animation:pan linear infinite}
+.strip svg{width:400px;height:100%;flex:none}
+@keyframes pan{to{translate:-400px 0}}
+.royal{position:absolute;bottom:10px;width:620px;max-width:none;left:calc(50% - 310px);animation:glide 7s ease-in-out infinite alternate}
+@media (min-width:640px){.royal{width:700px;left:calc(50% - 350px)}}
+@keyframes glide{from{translate:-70px 0}to{translate:70px 0}}
+.spinw{animation:roll .9s linear infinite}
+.lamp{filter:drop-shadow(0 0 5px #ffd76a);animation:flick 2.5s ease-in-out infinite alternate}
+@keyframes flick{from{opacity:.85}to{opacity:1}}
+.steam{opacity:0;animation:puff 2.1s ease-out infinite}
+@keyframes puff{from{opacity:.8;translate:0 0;scale:1}to{opacity:0;translate:-60px -20px}}
+.track{position:absolute;left:0;right:0;bottom:0;height:11px;background:repeating-linear-gradient(90deg,#3a1c10 0 14px,#8a5a2a 14px 28px);border-top:3px solid #d8d8e0;animation:sleep .35s linear infinite}
+@keyframes sleep{to{background-position:-28px 0}}
+.salon{margin:10px 0}
+.window{position:relative;height:130px;overflow:hidden;border-radius:70px 70px 16px 16px;border:7px solid #b8862f;box-shadow:inset 0 0 0 3px #ffe9a3,0 8px 0 var(--edge),0 16px 26px rgba(0,0,0,.5)}
+.curtain{position:absolute;top:0;bottom:0;left:0;width:17%;background:repeating-linear-gradient(90deg,#8c1038 0 8px,#5c0824 8px 16px);clip-path:polygon(0 0,100% 0,45% 55%,80% 100%,0 100%);border-top:6px solid #f6c453}
+.curtain.right{left:auto;right:0;scale:-1 1}
+.coachbox{position:relative;border-radius:40px 40px 18px 18px;border:4px solid var(--gold);background:linear-gradient(#8c1c4a,#4a0a28);padding:14px 12px 20px;box-shadow:0 10px 0 var(--edge),0 22px 34px rgba(0,0,0,.55)}
+.nameboard{position:relative;width:fit-content;margin:-30px auto 10px;padding:2px 22px;border-radius:99px;background:#ffd84d;color:#4a0d26;border:3px solid #4a0d26;font-size:1.5rem}
+.pwin{overflow:hidden;border-radius:80px 80px 12px 12px;border:6px solid #b8862f;box-shadow:inset 0 0 0 3px #ffe9a3;transform:perspective(700px) rotateX(4deg);transition:transform .35s}
+.pwin:hover{transform:perspective(700px) rotateX(0) scale(1.03)}
+.pano{display:block;width:100%;height:auto}
+.cwheel{position:absolute;bottom:-18px;left:30px;width:30px;height:30px;border-radius:50%;border:4px solid #f6c453;background:conic-gradient(#222 25%,#888 0 50%,#222 0 75%,#888 0)}
+.cwheel.r{left:auto;right:30px}
+.coachbox:hover .cwheel{animation:roll 1s linear infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
 `;
 // [शब्द, नाम, रंग, SVG आकृति] : पहला मिलने वाला चित्र दिखता है
@@ -156,6 +200,78 @@ function Puppet({ color, flip }) {
       <path d="M22 54h16l18 56H4Z" fill={color} /><path d="M9 94h42M13 82h34" stroke="#f6c453" strokeWidth="4" strokeDasharray="3 3" />
       <path d="M22 58L6 72M38 58l16 14" stroke="#f2bf8c" strokeWidth="4" strokeLinecap="round" />
     </svg>
+  );
+}
+function Strip({ kind, speed }) {
+  const art = {
+    hills: <path d="M0 120L60 55L120 100L200 30L290 105L350 70L400 120Z" fill="#7a2458" />,
+    forts: <g fill="#c9663f"><path d="M20 120V70h10v8h10v-8h10v8h10v-8h10v50ZM150 120V80h80v40Z" /><path d="M150 80q8-26 20 0ZM172 80q18-52 36 0ZM210 80q8-26 20 0ZM300 120V88h6V74h28v14h6v32ZM302 74q18-34 36 0Z" />{[165, 188, 211].map((x) => <path key={x} d={`M${x} 120v-18q6-12 12 0v18Z`} fill="#5a1234" />)}</g>,
+    dunes: <g><path d="M0 120V96q60-26 130-6t140 0q70-22 130 6v24Z" fill="#e9a857" /><path d="M70 96q3-18 9-2q7-20 13-1l8-12l8 4l-10 6l-4 16h-2l-2-10h-10l-3 10h-2v-10Z" fill="#5a1a1a" /><path d="M330 98V76M330 84q-14 0-14-14M330 80q14 0 14-12" stroke="#3f6b3a" strokeWidth="5" fill="none" /></g>,
+  }[kind];
+  return (
+    <div className="strip" style={{ animationDuration: speed + "s" }}>
+      {[0, 1, 2, 3].map((i) => <svg key={i} viewBox="0 0 400 120" preserveAspectRatio="none">{art}</svg>)}
+    </div>
+  );
+}
+function Scenery() {
+  return <div className="scenery" aria-hidden="true"><div className="sunball" /><Strip kind="hills" speed={70} /><Strip kind="forts" speed={30} /><Strip kind="dunes" speed={11} /></div>;
+}
+function Wheel({ x }) {
+  return <g className="spinw" style={{ transformOrigin: `${x}px 112px` }}><circle cx={x} cy="112" r="13" fill="#1c0a12" stroke="#f6c453" strokeWidth="3" /><path d={`M${x - 11} 112h22M${x} 101v22M${x - 8} 104l16 16M${x + 8} 104l-16 16`} stroke="#f6c453" strokeWidth="1.5" /></g>;
+}
+function Journey() {
+  return (
+    <div className="journey" role="img" aria-label="रेगिस्तान से गुजरती पैलेस ऑन व्हील्स">
+      <Scenery />
+      <svg className="royal" viewBox="0 0 820 130" aria-hidden="true">
+        {[0, 1, 2].map((c) => (
+          <g key={c} transform={`translate(${c * 220} 0)`}>
+            <path d="M6 40Q10 22 40 20H180Q210 22 214 40Z" fill="#f6c453" />
+            <rect x="6" y="38" width="208" height="64" rx="6" fill="#7d1138" stroke="#f6c453" strokeWidth="2" />
+            <path d="M6 80h208M6 86h208" stroke="#f6c453" strokeWidth="2.5" />
+            {[0, 1, 2, 3, 4].map((w) => <g key={w}><path d={`M${20 + w * 38} 74V56q14-18 28 0v18Z`} fill="#ffe7a0" stroke="#f6c453" strokeWidth="2.5" className="lamp" /><path d={`M${20 + w * 38} 56q6 4 5 18h-5ZM${48 + w * 38} 56q-6 4-5 18h5Z`} fill="#c2245f" /></g>)}
+            <text x="110" y="98" textAnchor="middle" fontSize="10" letterSpacing="3" fill="#ffe9a3">{c === 1 ? "PALACE ON WHEELS" : c ? "शाही सवारी" : "राजस्थान"}</text>
+            <path d="M214 92h12" stroke="#f6c453" strokeWidth="5" />
+            <Wheel x={36} /><Wheel x={66} /><Wheel x={154} /><Wheel x={184} />
+          </g>
+        ))}
+        <g transform="translate(660 0)">
+          <path d="M6 102V34h62v24h50q36 6 40 44Z" fill="#0f5a52" stroke="#f6c453" strokeWidth="2.5" />
+          <path d="M2 34h72l-6-10H10ZM92 58V32h-6v-8h30v8h-6v26Z" fill="#f6c453" />
+          <path d="M18 66V52q10-14 20 0v14ZM44 66V52q8-10 16 0v14Z" fill="#ffe7a0" />
+          <circle cx="140" cy="80" r="8" fill="#fff3b0" className="lamp" /><path d="M150 102l18 14h-30Z" fill="#f6c453" />
+          <Wheel x={32} /><Wheel x={74} /><Wheel x={122} />
+          {[0, 1, 2].map((i) => <circle key={i} className="steam" cx="101" cy="18" r="9" fill="#fff4e0" style={{ animationDelay: i * 0.7 + "s" }} />)}
+        </g>
+      </svg>
+      <div className="track" />
+    </div>
+  );
+}
+function Salon({ children }) {
+  return (
+    <div className="salon">
+      <div className="window"><Scenery /><span className="curtain" /><span className="curtain right" /></div>
+      {children}
+    </div>
+  );
+}
+function Train() {
+  return (
+    <div className="pow" role="img" aria-label="पैलेस ऑन व्हील्स रेलगाड़ी">
+      <div className="run">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="coach">
+            <div className="roof" />
+            <div className="win">{[0, 1, 2, 3].map((w) => <i key={w} />)}</div>
+            <b>{i === 1 ? "PALACE ON WHEELS" : "❖ ❖ ❖"}</b>
+            <span className="wheel" /><span className="wheel r" />
+          </div>
+        ))}
+        <div className="coach engine"><div className="roof" /><div className="win"><i /></div><b>🦚</b><span className="wheel" /><span className="wheel r" /></div>
+      </div>
+    </div>
   );
 }
 function Caravan() {
@@ -677,7 +793,264 @@ NHRC का गठन|1993
 संगमरमर|मकराना
 तेल क्षेत्र|बाड़मेर
 काला हिरण अभयारण्य|तालछापर
-विश्व धरोहर पक्षी अभयारण्य|केवलादेव`;
+विश्व धरोहर पक्षी अभयारण्य|केवलादेव
+## राज. इतिहास|एकीकरण|19 रियासतें, 3 ठिकाने और अजमेर-मेरवाड़ा सात चरणों में मिलकर आज का राजस्थान बने।|मत्स्य संघ/राजस्थान संघ/संयुक्त राजस्थान/वृहद राजस्थान/राजस्थान 1956
+मत्स्य संघ की स्थापना|18 मार्च 1948
+राजस्थान संघ (दूसरा चरण)|25 मार्च 1948
+संयुक्त राजस्थान|18 अप्रैल 1948
+वृहद राजस्थान|30 मार्च 1949
+संयुक्त वृहद राजस्थान|15 मई 1949
+सिरोही विलय वाला छठा चरण|26 जनवरी 1950
+एकीकरण पूर्ण|1 नवम्बर 1956
+मत्स्य संघ की राजधानी|अलवर
+राजस्थान संघ की राजधानी|कोटा
+संयुक्त राजस्थान की राजधानी|उदयपुर
+वृहद राजस्थान की राजधानी|जयपुर
+मत्स्य संघ के प्रधानमंत्री|शोभाराम कुमावत
+राजस्थान संघ के प्रधानमंत्री|गोकुललाल असावा
+संयुक्त राजस्थान के प्रधानमंत्री|माणिक्यलाल वर्मा
+वृहद राजस्थान के प्रधानमंत्री|हीरालाल शास्त्री
+मत्स्य संघ के राजप्रमुख|महाराजा उदयभान सिंह (धौलपुर)
+राजस्थान संघ के राजप्रमुख|महाराव भीमसिंह (कोटा)
+वृहद राजस्थान के महाराज प्रमुख|महाराणा भूपालसिंह
+वृहद राजस्थान के राजप्रमुख|सवाई मानसिंह द्वितीय
+मत्स्य संघ का उद्घाटन|एन.वी. गाडगिल
+संयुक्त राजस्थान का उद्घाटन|जवाहरलाल नेहरू
+वृहद राजस्थान का उद्घाटन|सरदार वल्लभभाई पटेल
+रियासती विभाग के सचिव|वी.पी. मेनन
+एकीकरण के समय रियासतों की संख्या|19
+सलामी रहित ठिकाने|लावा, कुशलगढ़, नीमराना
+केन्द्र शासित क्षेत्र जो 1956 में मिला|अजमेर-मेरवाड़ा
+रियासती विभाग का गठन|5 जुलाई 1947
+राज्य पुनर्गठन आयोग के अध्यक्ष|फजल अली
+राजस्थान के प्रथम राज्यपाल|गुरुमुख निहाल सिंह
+मध्य प्रदेश से राजस्थान में मिला क्षेत्र|सुनेल टप्पा
+राजस्थान से मध्य प्रदेश गया क्षेत्र|सिरोंज
+सबसे प्राचीन रियासत|मेवाड़
+सबसे नवीन रियासत|झालावाड़
+क्षेत्रफल में सबसे बड़ी रियासत|जोधपुर (मारवाड़)
+क्षेत्रफल में सबसे छोटी रियासत|शाहपुरा
+मुस्लिम शासित रियासत|टोंक
+पाकिस्तान में मिलने पर विचार करने वाले जोधपुर महाराजा|हनवंत सिंह
+विलय पर 'मृत्यु वारंट पर हस्ताक्षर' कहने वाले|महारावल चन्द्रवीर सिंह (बांसवाड़ा)
+राजधानी निर्धारण समिति के अध्यक्ष|पी. सत्यनारायण राव
+वृहद राजस्थान में उच्च न्यायालय का स्थान|जोधपुर
+शिक्षा विभाग किस शहर को मिला|बीकानेर
+कृषि विभाग किस शहर को मिला|भरतपुर
+एकीकरण में लगा समय|8 वर्ष 7 माह 14 दिन
+## राज. इतिहास|व्यक्तित्व|राजस्थान के क्रांतिकारी, जननेता, संत और साहित्यकार। उपनाम और कृतियाँ खूब पूछी जाती हैं।|क्रांतिकारी,जननेता/संत,लोक देवता/साहित्यकार,कलाकार
+'शेर-ए-राजस्थान' किसे कहते हैं|जयनारायण व्यास
+'राजस्थान के गांधी'|गोकुलभाई भट्ट
+'वागड़ के गांधी'|भोगीलाल पंड्या
+'आदिवासियों के मसीहा'|मोतीलाल तेजावत
+भीलों में भगत आंदोलन के प्रणेता|गोविन्द गिरि
+बिजोलिया आंदोलन के प्रमुख नेता|विजय सिंह पथिक
+आधुनिक राजस्थान के निर्माता|मोहनलाल सुखाड़िया
+जयपुर प्रजामंडल के संस्थापक|कर्पूरचन्द पाटनी
+'प्रत्यक्ष जीवन शास्त्र' के लेखक|हीरालाल शास्त्री
+वनस्थली विद्यापीठ से जुड़ी महिला|रतन शास्त्री
+'चेतावणी रा चूंगट्या' के रचयिता|केसरीसिंह बारहठ
+बरेली जेल में शहीद क्रांतिकारी|प्रतापसिंह बारहठ
+दिल्ली बम कांड के बाद आजीवन भूमिगत|जोरावरसिंह बारहठ
+जयपुर में वर्धमान विद्यालय के संस्थापक|अर्जुनलाल सेठी
+खरवा के क्रांतिकारी ठाकुर|राव गोपालसिंह
+ब्यावर के क्रांतिकारी उद्योगपति|दामोदरदास राठी
+'जैसलमेर में गुंडाराज' के लेखक|सागरमल गोपा
+1942 में जेल में अनशन के बाद निधन, डीडवाना|बालमुकुन्द बिस्सा
+बिजोलिया-बेगूँ में महिलाओं की नेता|अंजना देवी चौधरी
+माणिक्यलाल वर्मा की सहयोगी पत्नी|नारायणी देवी वर्मा
+रास्तापाल में शहीद भील बालिका|कालीबाई
+रास्तापाल में शहीद शिक्षक|नानाभाई खांट
+हटूंडी में गांधी आश्रम से जुड़े|हरिभाऊ उपाध्याय
+गांधीजी के 'पाँचवें पुत्र'|जमनालाल बजाज
+'वीर सतसई' के रचयिता|सूर्यमल मिश्रण
+'प्राचीन लिपिमाला' के लेखक|गौरीशंकर हीराचन्द ओझा
+'वीर विनोद' के लेखक|कविराज श्यामलदास
+राजस्थानी साहित्य खोजने वाले इतालवी विद्वान|एल.पी. टेस्सीटोरी
+'घोड़े वाले बाबा'|कर्नल जेम्स टॉड
+अजीतसिंह और मारवाड़ के रक्षक|दुर्गादास राठौड़
+उदयसिंह को बचाने के लिए पुत्र बलिदान|पन्नाधाय
+कृष्ण भक्त कवयित्री|मीराबाई
+'राजस्थान के कबीर'|दादूदयाल
+29 नियम देने वाले संत|जाम्भोजी
+रामदेवरा (रुणेचा) के लोक देवता|रामदेवजी
+ऊँटों के देवता|पाबूजी
+नागों के देवता, खड़नाल में जन्म|तेजाजी
+राजस्थान के प्रथम परमवीर चक्र विजेता|पीरूसिंह
+रेजांग ला के वीर, 1962|मेजर शैतानसिंह
+बीकानेर की प्रसिद्ध मांड गायिका|अल्लाह जिलाई बाई
+रूपायन संस्थान से जुड़े लोक कलाविद्|कोमल कोठारी
+'बातां री फुलवारी' के लेखक|विजयदान देथा
+'धरती धोरां री' के रचयिता|कन्हैयालाल सेठिया
+भारत के उपराष्ट्रपति बने राजस्थानी नेता|भैरोंसिंह शेखावत
+## राज. इतिहास|सभ्यताएँ|नदियों के किनारे पनपी प्राचीन बस्तियाँ: पाषाण, ताम्र और लौह युग के स्थल।|पाषाण युग/ताम्र युग/लौह युग/जनपद काल
+जुते हुए खेत के प्रमाण|कालीबंगा
+प्राचीन नाम ताम्रवती|आहड़
+ताम्र सभ्यताओं की जननी|गणेश्वर
+प्राचीन भारत का टाटानगर|रैढ़
+भाब्रू शिलालेख का स्थान|बैराठ
+प्राचीन नाम मध्यमिका|नगरी
+पशुपालन के प्राचीनतम प्रमाण वाला स्थल|बागोर
+लोहा गलाने की प्राचीन भट्टियाँ|सुनारी
+11 कमरों के विशाल भवन के अवशेष|बालाथल
+बनास तट का आहड़ संस्कृति स्थल, राजसमंद|गिलूण्ड
+कुषाणकालीन सभ्यता, हनुमानगढ़|रंगमहल
+भरतपुर का बहुस्तरीय पुरास्थल|नोह
+साबी नदी के किनारे का स्थल|जोधपुरा
+लूनी तट का पाषाणकालीन स्थल|तिलवाड़ा
+उदयपुर की प्राचीन लौह बस्ती|ईसवाल
+भीलवाड़ा का ताम्रयुगीन स्थल|ओझियाना
+'औजारों की नगरी'|कुराड़ा
+कालीबंगा के खोजकर्ता|अमलानन्द घोष
+कालीबंगा के प्रमुख उत्खननकर्ता|बी.बी. लाल व बी.के. थापर
+आहड़ का प्रथम उत्खनन|अक्षयकीर्ति व्यास
+आहड़ का विस्तृत उत्खनन करने वाले पुणे के विद्वान|एच.डी. सांकलिया
+गणेश्वर के उत्खननकर्ता|आर.सी. अग्रवाल
+बैराठ के उत्खननकर्ता|दयाराम साहनी
+बागोर के उत्खननकर्ता|वी.एन. मिश्र
+कालीबंगा किस जिले में|हनुमानगढ़
+आहड़ किस जिले में|उदयपुर
+गणेश्वर किस जिले में|सीकर
+रैढ़ किस जिले में|टोंक
+बागोर किस जिले में|भीलवाड़ा
+गिलूण्ड किस जिले में|राजसमंद
+सुनारी किस जिले में|झुंझुनूं
+कालीबंगा की नदी|घग्घर
+गणेश्वर की नदी|कांतली
+आहड़ की नदी|आयड़ (बेड़च)
+बागोर की नदी|कोठारी
+कालीबंगा का शाब्दिक अर्थ|काली चूड़ियाँ
+आहड़ के टीले का स्थानीय नाम|धूलकोट
+मत्स्य जनपद की राजधानी|विराटनगर
+बैराठ की प्रसिद्ध पहाड़ी|बीजक की पहाड़ी
+कालीबंगा में मिले विशेष हवन प्रमाण|अग्निवेदिकाएँ
+## राज. इतिहास|किसान आंदोलन|लाग-बाग, बेगार और भारी लगान के विरुद्ध किसानों का संघर्ष।|बिजोलिया/बेगूँ,बूंदी/अलवर,शेखावाटी/मारवाड़,बीकानेर
+बिजोलिया आंदोलन की शुरुआत|1897
+बिजोलिया की वर्तमान स्थिति (जिला)|भीलवाड़ा
+बिजोलिया के किसान मुख्यतः किस जाति के|धाकड़
+1897 में किसानों की सभा का स्थान|गिरधरपुरा
+महाराणा के पास भेजे गए प्रतिनिधि|नानजी और ठाकरी पटेल
+चंवरी कर लगाने वाला|राव कृष्णसिंह
+तलवार बँधाई कर लगाने वाला|राव पृथ्वीसिंह
+चंवरी कर का वर्ष|1903
+तलवार बँधाई कर का वर्ष|1906
+प्रारम्भिक नेता साधु|सीताराम दास
+1916 में नेतृत्व संभाला|विजय सिंह पथिक
+ऊपरमाल पंच बोर्ड का गठन|1917
+ऊपरमाल पंच बोर्ड के सरपंच|मन्ना पटेल
+बिजोलिया जाँच आयोग (1919) के अध्यक्ष|बिन्दुलाल भट्टाचार्य
+आंदोलन का समाचार छापने वाला कानपुर का पत्र|प्रताप
+'पंछीड़ा' गीत के रचयिता|माणिक्यलाल वर्मा
+बिजोलिया आंदोलन का अंत|1941
+बेगूँ आंदोलन की शुरुआत का स्थान|मेनाल
+बेगूँ आंदोलन का नेतृत्व|रामनारायण चौधरी
+बेगूँ के शहीद|रूपाजी और कृपाजी
+बेगूँ में गोलीकांड का स्थान|गोविन्दपुरा
+बेगूँ के समझौते को नाम दिया गया|बोल्शेविक समझौता
+बूंदी किसान आंदोलन का दूसरा नाम|बरड़ आंदोलन
+बरड़ आंदोलन के नेता|नयनूराम शर्मा
+डाबी गोलीकांड के शहीद|नानकजी भील
+अलवर का सूअर विरोधी आंदोलन|1921
+नीमूचाणा हत्याकांड की तारीख|14 मई 1925
+नीमूचाणा को 'दोहरी डायरशाही' कहने वाले|महात्मा गांधी
+अलवर-भरतपुर का किसान आंदोलन समुदाय|मेव आंदोलन
+मेव आंदोलन के नेता|मोहम्मद अली
+शेखावाटी आंदोलन से जुड़ा महिला सम्मेलन स्थल|कटराथल
+कटराथल महिला सम्मेलन की अध्यक्ष|किशोरी देवी
+सीकर क्षेत्र का 1935 का गोलीकांड|कूदन
+जयसिंहपुरा हत्याकांड किस क्षेत्र में|शेखावाटी
+मारवाड़ में तौल आंदोलन के नेता|चाँदमल सुराणा
+मारवाड़ हितकारिणी सभा से जुड़े|जयनारायण व्यास
+डाबड़ा कांड की तारीख|13 मार्च 1947
+डाबड़ा कांड के शहीद किसान नेता|चुन्नीलाल शर्मा
+दूधवा खारा आंदोलन के नेता|हनुमानसिंह आर्य
+रायसिंहनगर में तिरंगा लिए शहीद|बीरबलसिंह
+कांगड़ कांड किस रियासत में|बीकानेर
+चंडावल कांड किस रियासत में|जोधपुर
+## राज. इतिहास|जनजातीय आंदोलन|भील, गरासिया और मीणा समुदायों का बेगार, कर और दमनकारी कानूनों के विरुद्ध संघर्ष।|भील/गरासिया/मीणा
+भगत आंदोलन के प्रणेता|गोविन्द गिरि
+गोविन्द गिरि का जन्म स्थान|बांसिया (डूंगरपुर)
+सम्प सभा की स्थापना|1883
+सम्प सभा का प्रमुख केन्द्र|मानगढ़ पहाड़ी
+मानगढ़ हत्याकांड|17 नवम्बर 1913
+मानगढ़ धाम किस जिले में|बांसवाड़ा
+गोविन्द गिरि किस समाज से|बंजारा
+एकी आंदोलन का दूसरा नाम|भोमट भील आंदोलन
+एकी आंदोलन की शुरुआत का स्थान|मातृकुण्डिया
+एकी आंदोलन के नेता|मोतीलाल तेजावत
+तेजावत का जन्म स्थान|कोल्यारी
+महाराणा को दिया गया 21 सूत्री माँग पत्र|मेवाड़ की पुकार
+नीमड़ा गोलीकांड|1922
+भील तेजावत को क्या कहते थे|बावजी
+तेजावत द्वारा स्थापित संघ|वनवासी संघ
+भीलों का रणघोष|फाइरे-फाइरे
+भीलों के गाँव का मुखिया|गमेती
+भीलों की स्थानान्तरित खेती|वालरा
+मेवाड़ भील कोर की स्थापना|1841
+मेवाड़ भील कोर का मुख्यालय|खेरवाड़ा
+मेरवाड़ा बटालियन का मुख्यालय|ब्यावर
+अंग्रेजों से प्रथम भील विद्रोह का वर्ष|1818
+भीलों की बस्ती (मोहल्ला) कहलाती है|फलां
+भीलों के घर को कहते हैं|टापरा (कू)
+गरासियों की सहकारी संस्था|हेलरू
+डूंगरपुर सेवा संघ से जुड़े|भोगीलाल पंड्या
+रास्तापाल घटना|जून 1947
+रास्तापाल में शहीद बालिका|कालीबाई
+पूनावाड़ा-रास्तापाल किस रियासत में|डूंगरपुर
+मीणाओं पर लागू कानून 1924|क्रिमिनल ट्राइब्स एक्ट
+जयपुर राज्य का 1930 का कानून|जरायम पेशा कानून
+मीणा क्षेत्रीय महासभा का गठन|1933
+नीम का थाना मीणा सम्मेलन (1944) के अध्यक्ष|मुनि मगनसागर
+मीणा सुधार समिति के अध्यक्ष|बंशीधर शर्मा
+'मीन पुराण' के रचयिता|मगनसागर महाराज
+मीणा आंदोलन से जुड़े समाजसेवी|ठक्कर बापा
+जरायम पेशा कानून पूर्णतः समाप्त|1952
+चौकीदारी से मुक्त होने की माँग करने वाला समुदाय|मीणा
+गरासियों का प्रमुख क्षेत्र|आबू रोड-पिण्डवाड़ा
+भीलों का प्रमुख कुम्भ|बेणेश्वर मेला
+बाँसवाड़ा-डूंगरपुर क्षेत्र का नाम|वागड़
+## राज. इतिहास|1857 की क्रांति|राजस्थान की छह सैनिक छावनियों और आउवा, कोटा जैसे केन्द्रों पर विद्रोह हुआ।|नसीराबाद/नीमच/एरिनपुरा,आउवा/कोटा/धौलपुर,टोंक
+राजस्थान में विद्रोह की शुरुआत की छावनी|नसीराबाद
+नसीराबाद विद्रोह की तारीख|28 मई 1857
+नीमच विद्रोह की तारीख|3 जून 1857
+एरिनपुरा विद्रोह की तारीख|21 अगस्त 1857
+कोटा विद्रोह की तारीख|15 अक्टूबर 1857
+1857 के समय AGG|जॉर्ज पैट्रिक लॉरेंस
+AGG का मुख्यालय (ग्रीष्म)|माउंट आबू
+मेवाड़ का पॉलिटिकल एजेंट|कैप्टन शावर्स
+मारवाड़ का पॉलिटिकल एजेंट|मॉक मेसन
+जयपुर का पॉलिटिकल एजेंट|कर्नल ईडन
+कोटा का पॉलिटिकल एजेंट|मेजर बर्टन
+विद्रोह के समय मेवाड़ के महाराणा|स्वरूपसिंह
+जोधपुर के महाराजा|तख्तसिंह
+जयपुर के महाराजा|रामसिंह द्वितीय
+कोटा के महाराव|रामसिंह द्वितीय (कोटा)
+बीकानेर के महाराजा जिन्होंने स्वयं सेना भेजी|सरदारसिंह
+एरिनपुरा में विद्रोह करने वाली टुकड़ी|जोधपुर लीजन
+एरिनपुरा के विद्रोहियों का नारा|चलो दिल्ली, मारो फिरंगी
+आउवा के क्रांति नायक|ठाकुर कुशालसिंह चम्पावत
+आउवा किस जिले में|पाली
+बिथौड़ा का युद्ध|8 सितम्बर 1857
+चेलावास का युद्ध|18 सितम्बर 1857
+चेलावास युद्ध का दूसरा नाम|गोरे-काले का युद्ध
+आउवा की कुलदेवी|सुगाली माता
+आउवा की घटनाओं की जाँच का आयोग|टेलर आयोग
+कोटा के नेता वकील|जयदयाल
+कोटा के सैनिक नेता|मेहराब खाँ
+टोंक के विद्रोही नेता|मीर आलम खाँ
+टोंक के नवाब|वजीरुद्दौला
+धौलपुर में विद्रोह के नेता|रामचन्द्र और हीरालाल
+राजस्थान के प्रथम शहीद कहलाने वाले|अमरचन्द बाँठिया
+अमरचन्द बाँठिया को फाँसी का स्थान|ग्वालियर
+तात्या टोपे को मिली सजा का वर्ष|1859
+तात्या टोपे का राजस्थान में पहला प्रवेश|माण्डलगढ़
+तात्या टोपे ने अधिकार किया नगर|झालावाड़
+नीमच से भागे अंग्रेजों का आश्रय गाँव|डूंगला
+राजस्थान में सैनिक छावनियों की संख्या|छह
+खेरवाड़ा और ब्यावर छावनियों की भूमिका|विद्रोह में भाग नहीं लिया
+आसोप, गूलर के ठाकुरों का साथ किसे मिला|आउवा ठाकुर को
+सूर्यमल मिश्रण ने क्रांति का समर्थन किस कृति से किया|वीर सतसई
+कोटा को विद्रोहियों से मुक्त कराने आई सहायता|करौली की सेना`;
 
 const DETAIL = {
 "माँ वाउचर योजना":"पंजीकृत गर्भवती महिला को कूपन मिलता है, जिससे सूचीबद्ध निजी केन्द्र पर भी सोनोग्राफी होती है।",
@@ -753,23 +1126,31 @@ function Sadan() {
   );
 }
 
+// हर तथ्य से दो प्रश्न: सीधा और उल्टा (उल्टा तभी, जब उत्तर अनोखा हो)
+const both = (lines) => {
+  const f = lines.map((l) => l.split("|"));
+  return f.map(([q, a]) => [q, a, 0]).concat(f.filter(([, a]) => f.filter((x) => x[1] === a).length === 1).map(([q, a]) => [`'${a}' का सम्बन्ध किससे है`, q, 1]));
+};
+const STATIONS = ["जयपुर", "सवाई माधोपुर", "चित्तौड़गढ़", "उदयपुर", "जैसलमेर", "जोधपुर", "बीकानेर", "भरतपुर", "अजमेर", "कोटा"];
+
 function Pathshala() {
-  const lessons = PATH.split("## ").filter(Boolean).map((t) => { const [head, ...qs] = t.trim().split("\n"); const [s, name, intro, dia] = head.split("|"); return { s, name, intro, dia: dia.split("/"), qs: qs.map((q) => q.split("|")) }; });
-  const [s, setS] = useState("राजव्यवस्था");
+  const lessons = PATH.split("## ").filter(Boolean).map((t) => { const [head, ...qs] = t.trim().split("\n"); const [s, name, intro, dia] = head.split("|"); return { s, name, intro, dia: dia.split("/"), qs: s.startsWith("राज.") ? both(qs) : qs.map((q) => q.split("|")) }; });
+  const [s, setS] = useState("राज. इतिहास");
   const [cur, setCur] = useState(null);
   const [tab, setTab] = useState("समझो");
   const [pick, setPick] = useState({});
   const L = cur === null ? null : lessons[cur];
   // विकल्प उसी पाठ के अन्य उत्तरों से; क्रम हर प्रश्न पर अलग पर स्थिर
-  const options = (i) => { const pool = [...new Set(L.qs.map((q) => q[1]))].filter((a) => a !== L.qs[i][1]); const o = [0, 1, 2].map((k) => pool[(i + k * 2) % pool.length]); const u = [...new Set(o.concat(pool))].slice(0, 3); u.splice((i * 3 + 1) % 4, 0, L.qs[i][1]); return u; };
+  const options = (i) => { const pool = [...new Set(L.qs.filter((q) => q[2] === L.qs[i][2]).map((q) => q[1]))].filter((a) => a !== L.qs[i][1]); const o = [0, 1, 2].map((k) => pool[(i * 7 + k * 11) % pool.length]); const u = [...new Set(o.concat(pool))].slice(0, 3); u.splice((i * 3 + 1) % 4, 0, L.qs[i][1]); return u; };
   const right = L ? L.qs.filter((q, i) => pick[i] === q[1]).length : 0;
   return (
     <section>
       <h2 className="gold text-4xl text-center py-2">पाठशाला</h2>
       {!L && (
         <div>
-          <div className="grid grid-cols-3 gap-3 my-4">{["राजव्यवस्था", "भूगोल", "इतिहास"].map((k) => <button key={k} onClick={() => setS(k)} className={"btn rounded-2xl py-3 font-bold " + (s === k ? "block" : "clay")} style={{ "--a": "#c2245f", "--b": "#6e0c33" }}>{k === "इतिहास" ? "आधुनिक इतिहास" : k}</button>)}</div>
-          {lessons.map((l, i) => l.s === s && <button key={l.name} onClick={() => { setCur(i); setTab("समझो"); setPick({}); }} className="key clay w-full rounded-3xl p-4 mt-5 text-left text-xl font-bold">📖 {l.name}<span className="block text-base font-normal">आरेख · तथ्य · {l.qs.length} प्रश्न</span></button>)}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">{["राज. इतिहास", "राजव्यवस्था", "भूगोल", "इतिहास"].map((k) => <button key={k} onClick={() => setS(k)} className={"btn rounded-2xl py-3 font-bold " + (s === k ? "block" : "clay")} style={{ "--a": "#c2245f", "--b": "#6e0c33" }}>{k === "इतिहास" ? "आधुनिक इतिहास" : k}</button>)}</div>
+          <Journey />
+          {lessons.map((l, i) => l.s === s && <button key={l.name} onClick={() => { setCur(i); setTab("समझो"); setPick({}); }} className="key clay ticket w-full rounded-3xl p-4 mt-5 text-left text-xl font-bold"><span className="stop">🚉 {STATIONS[lessons.filter((x) => x.s === s).indexOf(l) % 10]} स्टेशन</span>📖 {l.name}<span className="block text-base font-normal">आरेख · तथ्य · {l.qs.length} प्रश्न</span></button>)}
         </div>
       )}
       {L && (
@@ -782,11 +1163,13 @@ function Pathshala() {
               <p className="clay rounded-3xl p-4 text-lg">{L.intro}</p>
               <Diagram3D rows={L.dia} />
               {L.name.startsWith("संसद") && <Sadan />}
-              {L.qs.map(([q, a]) => <div key={q} className="clay rounded-2xl p-3 mt-4"><p>{q}</p><b className="text-xl">👉 {a}</b></div>)}
+              {L.qs.filter((q) => !q[2]).map(([q, a]) => <div key={q} className="clay rounded-2xl p-3 mt-4"><p>{q}</p><b className="text-xl">👉 {a}</b></div>)}
             </div>
           ) : (
             <div>
-              <p className="text-xl">सही: {right} / {Object.keys(pick).length}</p>
+              <Salon />
+              <div className="rail"><span style={{ left: (Object.keys(pick).length / L.qs.length) * 88 + "%" }}>🚂</span></div>
+              <p className="text-xl">सही: {right} / {Object.keys(pick).length} · कुल {L.qs.length}</p>
               {L.qs.map(([q, a], i) => (
                 <div key={q} className="holo rounded-3xl p-4 mt-5">
                   <b className="text-lg">{i + 1}. {q}?</b>
@@ -795,6 +1178,128 @@ function Pathshala() {
               ))}
             </div>
           )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+// जिला|चित्र (3)|पहचान|क्यों प्रसिद्ध
+const JILE = `जैसलमेर|fort,dune,camel|सोनार किला|सम के धोरे, पटवों की हवेली, राष्ट्रीय मरु उद्यान
+जयपुर|palace,fort,haveli|हवा महल|आमेर, जंतर-मंतर, गुलाबी नगरी
+जोधपुर|haveli,fort,palace|मेहरानगढ़|नीला शहर, उम्मेद भवन, मंडोर
+उदयपुर|hill,lake,palace|पिछोला झील|सिटी पैलेस, झीलों की नगरी
+बीकानेर|fort,camel,temple|जूनागढ़ किला|करणी माता (देशनोक), भुजिया, ऊँट अनुसंधान
+अजमेर|hill,temple,lake|पुष्कर|ब्रह्मा मंदिर, ख्वाजा साहब की दरगाह, आनासागर
+अलवर|hill,tiger,fort|सरिस्का|बाघ परियोजना, भानगढ़, बाला किला
+भरतपुर|tree,bird,lake|केवलादेव पक्षी विहार|लोहागढ़ दुर्ग, साइबेरियन पक्षी
+चित्तौड़गढ़|fort,tower,hill|विजय स्तम्भ|चित्तौड़ दुर्ग, मीरा, पद्मिनी महल
+सवाई माधोपुर|tree,tiger,fort|रणथम्भौर|बाघ अभयारण्य, त्रिनेत्र गणेश
+सिरोही|hill,temple,lake|माउंट आबू|देलवाड़ा मंदिर, गुरु शिखर, नक्की झील
+राजसमंद|hill,fort,temple|कुम्भलगढ़|नाथद्वारा, हल्दीघाटी, राजसमंद झील
+कोटा|lake,dam,factory|चम्बल और कोटा बैराज|कोटा डोरिया, कोचिंग नगरी
+बूंदी|hill,well,fort|बावड़ियाँ|तारागढ़, बूंदी चित्रशैली
+झालावाड़|hill,fort,tree|गागरोन दुर्ग|जल दुर्ग, संतरा उत्पादन
+बारां|tree,temple,hill|सीताबाड़ी|रामगढ़ क्रेटर, शेरगढ़
+भीलवाड़ा|factory,haveli,temple|वस्त्र नगरी|शाहपुरा की फड़, रामद्वारा
+टोंक|lake,dam,haveli|बीसलपुर बाँध|सुनहरी कोठी, नवाबी रियासत
+नागौर|fort,camel,field|अहिछत्रगढ़|पशु मेला, कसूरी मेथी, मेड़ता की मीरा
+डीडवाना-कुचामन|mine,lake,fort|मकराना संगमरमर|डीडवाना खारी झील, कुचामन दुर्ग
+पाली|hill,temple,factory|रणकपुर जैन मंदिर|कपड़ा रंगाई-छपाई, आउवा
+जालोर|hill,mine,fort|ग्रेनाइट नगरी|सुवर्णगिरि दुर्ग
+बाड़मेर|dune,oil,temple|मंगला तेल क्षेत्र|किराडू मंदिर, अजरक छपाई
+बालोतरा|oil,lake,camel|पचपदरा रिफाइनरी|तिलवाड़ा पशु मेला
+फलोदी|solar,bird,dune|भड़ला सोलर पार्क|खीचन की कुरजां, नमक
+ब्यावर|hill,factory,haveli|बादशाह मेला|व्यापार व उद्योग नगरी
+चूरू|haveli,deer,dune|तालछापर काले हिरण|हवेलियाँ, गर्मी व सर्दी के चरम तापमान
+झुंझुनूं|haveli,mine,temple|खेतड़ी ताँबा|मंडावा की हवेलियाँ, रानी सती
+सीकर|hill,temple,haveli|खाटू श्यामजी|हर्षनाथ, शेखावाटी हवेलियाँ
+श्रीगंगानगर|field,dam,tree|अन्न का कटोरा|गंगनहर, किन्नू
+हनुमानगढ़|fort,field,pot|कालीबंगा|भटनेर दुर्ग, गोगामेड़ी
+दौसा|well,temple,hill|आभानेरी चाँद बावड़ी|मेहंदीपुर बालाजी
+करौली|temple,hill,mine|कैला देवी|लाल बलुआ पत्थर, मदन मोहन मंदिर
+धौलपुर|mine,lake,temple|लाल पत्थर|मचकुण्ड, चम्बल के बीहड़
+डीग|palace,lake,tree|डीग जल महल|रंगीन फव्वारे
+खैरथल-तिजारा|factory,temple,hill|भिवाड़ी उद्योग क्षेत्र|तिजारा जैन मंदिर
+कोटपूतली-बहरोड़|hill,pot,fort|विराटनगर (बैराठ)|नीमराना का किला-महल
+बांसवाड़ा|lake,dam,hill|सौ द्वीपों का शहर|माही बजाज सागर, मानगढ़ धाम
+डूंगरपुर|hill,temple,lake|बेणेश्वर धाम|आदिवासी कुम्भ, गैब सागर
+प्रतापगढ़|tree,craft,deer|थेवा कला|सीतामाता अभयारण्य, उड़न गिलहरी
+सलूम्बर|hill,lake,haveli|जयसमंद झील|हाड़ी रानी की भूमि`.split("\n").map((l) => l.split("|"));
+
+const G = "#f6c453";
+const MOTIF = {
+  fort: <g fill="#e2a33c"><path d="M4 100V50h8v7h8v-7h8v7h8V36h9v7h9v-7h9v21h8v-7h8v7h8v-7h9v50Z" /><path d="M42 100V78q8-14 16 0v22Z" fill="#5a2a0a" /></g>,
+  palace: <g fill="#e8708a"><path d="M12 100V55h12V40h14V26q12-20 24 0v14h14v15h12v45Z" />{[20, 36, 52, 68].map((x) => <path key={x} d={`M${x} 72v-9q6-9 12 0v9Z`} fill="#fff1c9" />)}</g>,
+  haveli: <g fill="#d9772b"><path d="M14 100V34h72v66Z" /><path d="M10 34h80v-7H10Z" fill={G} />{[22, 44, 66].map((x) => [46, 70].map((y) => <path key={x + y} d={`M${x} ${y + 16}v-10q6-9 12 0v10Z`} fill="#fff1c9" />))}</g>,
+  temple: <g fill="#f3ead6"><path d="M30 100V66h40v34ZM34 66q16-58 32 0Z" /><path d="M50 22V8l14 5-14 5" stroke="#e91e63" strokeWidth="2" fill="#e91e63" /><path d="M43 100V82q7-10 14 0v18Z" fill="#7a2458" /></g>,
+  tower: <g fill="#f0cf8e"><path d="M38 100L41 18h18l3 82Z" /><path d="M36 38h28M36 58h28M36 78h28M38 20h24" stroke="#8a5a12" strokeWidth="4" /><path d="M41 18q9-16 18 0Z" /></g>,
+  well: <g stroke="#f0cf8e" strokeWidth="4" fill="none">{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${6 + i * 9} ${56 + i * 10}H${94 - i * 9}`} />)}<path d="M6 56l36 44M94 56l-36 44" /></g>,
+  dune: <g><path d="M-20 100Q20 55 55 84t65-6v22Z" fill="#f2b851" /><path d="M-10 100Q40 78 110 100Z" fill="#d9913a" /></g>,
+  hill: <g><path d="M-8 100L34 38l18 28l16-22l40 56Z" fill="#6f8f4e" /><path d="M34 38l-10 15l10-3l8 5Z" fill="#dfe8c8" /></g>,
+  lake: <g><ellipse cx="50" cy="91" rx="52" ry="11" fill="#2e9fd0" /><path d="M20 90h18M52 95h24M60 86h14" stroke="#d6f4ff" strokeWidth="2" /><path d="M30 84h28l-6 8H36ZM44 84V64l14 16Z" fill="#fff1c9" /></g>,
+  camel: <path d="M12 72q2-10 12-10q8-20 20 0q10-18 20 2q8 2 10-8l4-18q2-6 10-4l8 6-2 4-10-1-4 20q-3 14-12 15l2 22h-4l-6-20H38l-6 20h-4l3-22q-9-2-11-8l-5 12h-4Z" fill="#4a1c0c" />,
+  tiger: <g><path d="M16 78q4-20 36-18q20 0 24-12q14-2 14 12q0 12-14 12l-4 28h-7l-2-20H36l-6 20h-7l1-24q-16 2-16-22q6 14 8 24Z" fill="#f28c1e" /><path d="M32 62l3 14M44 60l3 16M56 60l2 15M68 58l4 12" stroke="#222" strokeWidth="3" /></g>,
+  deer: <g fill="#3a2416"><path d="M24 74q20-10 40 0q2-16 10-18l10 6-9 4-2 20-4 14h-4l1-16q-18 6-32 0l-4 16h-4l1-20Z" /><path d="M74 56q-16-14-6-34M77 56q12-18 2-36" stroke="#3a2416" strokeWidth="3" fill="none" /></g>,
+  bird: <g fill="#fff"><path d="M36 60q14-12 28 0q-14 10-28 0ZM62 60q10-4 8-20l12 2-9 4q2 18-9 18Z" /><path d="M46 66v34M55 66l4 34" stroke="#e8708a" strokeWidth="3" /><path d="M8 30q8-8 14 0q6-8 14 0" stroke="#fff" strokeWidth="3" fill="none" /></g>,
+  tree: <g><path d="M46 100V62h8v38Z" fill="#6b3f1d" /><circle cx="50" cy="48" r="23" fill="#3f8f4e" /><circle cx="33" cy="60" r="14" fill="#4ea85c" /><circle cx="68" cy="60" r="14" fill="#357a42" /></g>,
+  field: <g stroke="#f6d24a" strokeWidth="3" fill="none">{[10, 26, 42, 58, 74, 90].map((x) => <path key={x} d={`M${x} 100V60l-7-9M${x} 70l7-9M${x} 82l-7-9`} />)}</g>,
+  dam: <g><path d="M8 100V52h84v48Z" fill="#9aa3b5" /><path d="M8 52h84v-8H8Z" fill="#6d768a" />{[22, 44, 66].map((x) => <path key={x} d={`M${x} 60h12v40H${x}Z`} fill="#bfeeff" />)}</g>,
+  factory: <g fill="#6a5a8c"><path d="M12 100V62l22 12V62l22 12V62l22 12V40h12v60Z" /><circle cx="84" cy="28" r="7" fill="#eee" /><circle cx="76" cy="16" r="9" fill="#eee" opacity=".7" /></g>,
+  mine: <g><path d="M10 100l14-34h30l10 34Z" fill="#f1f1f4" /><path d="M46 100l14-48h22l12 48Z" fill="#c9556a" /><path d="M24 66h30M60 52h22" stroke="#999" strokeWidth="3" /></g>,
+  oil: <g stroke="#222" strokeWidth="4" fill="none"><path d="M26 100L44 28l18 72M32 80h26M37 60h16" /><path d="M20 30l52 10" /><circle cx="72" cy="46" r="7" fill="#222" /></g>,
+  solar: <g>{[8, 40, 72].map((x) => <g key={x}><path d={`M${x} 82l8-22h22l-8 22Z`} fill="#1f4e9a" stroke="#bfe0ff" strokeWidth="2" /><path d={`M${x + 14} 82v18`} stroke="#ccc" strokeWidth="3" /></g>)}</g>,
+  pot: <g><path d="M34 46h32v8h-5v8q24 10 20 24q-4 14-22 14H41q-18 0-22-14q-4-14 20-24v-8h-5Z" fill="#b9542c" /><path d="M25 80h50" stroke="#222" strokeWidth="4" strokeDasharray="6 4" /></g>,
+  craft: <g><circle cx="50" cy="66" r="28" fill="#0f8a6c" stroke={G} strokeWidth="7" /><path d="M50 48l5 13h13l-10 8l4 13l-12-8l-12 8l4-13l-10-8h13Z" fill={G} /></g>,
+};
+
+function Panorama({ kinds, label }) {
+  const [a, b, c] = kinds.split(",");
+  return (
+    <svg viewBox="0 0 320 150" className="pano" role="img" aria-label={label}>
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2a7a" /><stop offset=".6" stopColor="#e0527a" /><stop offset="1" stopColor="#ffd27a" /></linearGradient></defs>
+      <rect width="320" height="150" fill="url(#sky)" /><circle cx="270" cy="34" r="17" fill="#fff0b3" />
+      <path d="M0 112q80-26 160-6t160-8v52H0Z" fill="#8a3d55" />
+      <rect y="132" width="320" height="18" fill="#c8843e" />
+      <g transform="translate(2 38)">{MOTIF[a]}</g>
+      <g transform="translate(192 36)">{MOTIF[c]}</g>
+      <g transform="translate(92 22) scale(1.25)">{MOTIF[b]}</g>
+    </svg>
+  );
+}
+
+function JilaDarshan() {
+  const [find, setFind] = useState("");
+  const [game, setGame] = useState(null);
+  const ask = () => { const i = Math.floor(Math.random() * JILE.length); const o = new Set([i]); while (o.size < 4) o.add(Math.floor(Math.random() * JILE.length)); setGame({ i, opts: [...o].sort(() => Math.random() - 0.5), pick: null }); };
+  const rows = JILE.filter((r) => r.join(" ").includes(find.trim()));
+  const Q = game && JILE[game.i];
+  return (
+    <section>
+      <h2 className="gold text-4xl text-center py-2">जिला दर्शन</h2>
+      <p className="text-center text-lg">पैलेस ऑन व्हील्स से 41 जिलों की सैर</p>
+      <button onClick={game ? () => setGame(null) : ask} className="key block arch w-full p-4 pt-9 mt-4 text-2xl font-bold" style={{ "--a": "#0f8a6c", "--b": "#064a3b" }}>{game ? "✕ खेल बंद करें" : "🎯 चित्र देखकर जिला पहचानो"}</button>
+      {game && (
+        <div className="coachbox mt-6">
+          <div className="pwin"><Panorama kinds={Q[1]} label="पहेली का चित्र" /></div>
+          <p className="text-center text-xl text-[#ffe9a3] my-2">संकेत: {Q[2]}</p>
+          <div className="grid grid-cols-2 gap-3">{game.opts.map((k) => <button key={k} disabled={game.pick !== null} onClick={() => setGame({ ...game, pick: k })} className={"key rounded-2xl p-3 font-bold " + (game.pick === null ? "clay" : k === game.i ? "bg-green-500 text-white" : k === game.pick ? "bg-red-500 text-white" : "clay opacity-40")}>{JILE[k][0]}</button>)}</div>
+          {game.pick !== null && <button onClick={ask} className="key clay w-full rounded-2xl py-3 mt-4 text-xl font-bold">अगली पहेली →</button>}
+        </div>
+      )}
+      {!game && (
+        <div>
+          <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="जिला या पहचान खोजें" aria-label="जिला खोजें" className="w-full rounded-full px-5 py-3 clay mt-5" />
+          {rows.map(([name, kinds, mark, why], i) => (
+            <article key={name} className="coachbox rise mt-9" style={{ animationDelay: Math.min(i, 8) * 0.06 + "s" }}>
+              <h3 className="nameboard">🚉 {name}</h3>
+              <div className="pwin"><Panorama kinds={kinds} label={name + ": " + mark} /></div>
+              <p className="text-2xl text-[#ffe9a3] text-center mt-2">{mark}</p>
+              <p className="text-center">{why}</p>
+              <span className="cwheel" /><span className="cwheel r" />
+            </article>
+          ))}
+          {rows.length === 0 && <p className="p-4">कोई जिला नहीं मिला।</p>}
         </div>
       )}
     </section>
@@ -843,6 +1348,7 @@ export default function App() {
   const [mahal, setMahal] = useState(false);
   const [haveli, setHaveli] = useState(false);
   const [school, setSchool] = useState(false);
+  const [jila, setJila] = useState(false);
   const [ans, setAns] = useState(load);
   const [drag, setDrag] = useState({ x: null, dx: 0 });
   useEffect(() => { try { localStorage.setItem("kathan", JSON.stringify(ans)); } catch (e) {} }, [ans]);
@@ -863,7 +1369,7 @@ export default function App() {
     if (drag.dx > 70 && pos > 0) setPos(pos - 1);
     setDrag({ x: null, dx: 0 });
   };
-  const home = () => { setSub(null); setQuiz(null); setMahal(false); setHaveli(false); setSchool(false); };
+  const home = () => { setSub(null); setQuiz(null); setMahal(false); setHaveli(false); setSchool(false); setJila(false); };
   const item = quiz && quiz.list[pos];
   const got = item && ans[item.id];
   const ok = item && got === item.q[2];
@@ -874,22 +1380,22 @@ export default function App() {
   return (
     <main className="max-w-2xl mx-auto px-4 pt-4 pb-16">
       <style>{CSS}</style>
-      {(sub || mahal || haveli || school) && <button onClick={() => (quiz ? setQuiz(null) : home())} className="btn clay rounded-2xl px-4 py-2 mb-5 font-bold">← वापस</button>}
+      {(sub || mahal || haveli || school || jila) && <button onClick={() => (quiz ? setQuiz(null) : home())} className="btn clay rounded-2xl px-4 py-2 mb-5 font-bold">← वापस</button>}
 
-      {!sub && !mahal && !haveli && !school && (
+      {!sub && !mahal && !haveli && !school && !jila && (
         <div>
           <header className="text-center relative">
             <Toran />
             <Puppet color="#e91e63" /><Puppet color="#009688" flip />
             <h1 className="gold text-8xl sm:text-9xl py-2 tracking-widest">CET</h1>
             <p className="text-xl">खम्मा घणी! आपका पद: <b className="text-[#f6c453]">{ranks[rank]}</b></p>
-            <Palace />
-            <Caravan />
+            <Journey />
             <div className="bandhej" />
           </header>
           <div className="grid grid-cols-3 gap-3 my-6 text-center">
             {[[tried + "/" + every.length, "हल किए"], [right, "सही"], [score + "%", "स्कोर"]].map(([v, l]) => <div key={l} className="clay rounded-3xl py-3"><b className="text-2xl">{v}</b><p className="opacity-70">{l}</p></div>)}
           </div>
+          <button onClick={() => setJila(true)} className="key block arch w-full p-5 pt-10 mb-7 text-3xl font-bold" style={{ "--a": "#c2245f", "--b": "#6e0c33" }}>🚂 जिला दर्शन<span className="block text-base font-normal">41 जिले · हर डिब्बे में उसकी पहचान</span></button>
           <button onClick={() => setSchool(true)} className="key block arch w-full p-5 pt-10 mb-7 text-3xl font-bold" style={{ "--a": "#0f8a6c", "--b": "#064a3b" }}>📚 पाठशाला<span className="block text-base font-normal">समझो · 3D आरेख · पाठ के प्रश्न</span></button>
           <div className="grid grid-cols-2 gap-5">
             {Object.keys(DATA).map((s) => { const l = flatten(s), pc = Math.round((doneIn(l) / l.length) * 100); return (
@@ -907,6 +1413,7 @@ export default function App() {
       {mahal && <Mahal />}
       {haveli && <YojanaHaveli />}
       {school && <Pathshala />}
+      {jila && <JilaDarshan />}
 
       {sub && !quiz && (
         <div>
@@ -933,6 +1440,7 @@ export default function App() {
           <div className="flex gap-1.5 my-3">{quiz.list.length <= 12
             ? quiz.list.map((x, n) => <button key={x.id} aria-label={"प्रश्न " + (n + 1)} onClick={() => setPos(n)} className={"h-3 flex-1 rounded-full " + (!ans[x.id] ? "bg-gray-400/40" : ans[x.id] === x.q[2] ? "bg-green-500" : "bg-red-500") + (n === pos ? " ring-2 ring-current" : "")} />)
             : <span>प्रश्न {pos + 1} / {quiz.list.length}</span>}</div>
+          <Salon />
           <div className="stage mt-5" onPointerDown={(e) => setDrag({ x: e.clientX, dx: 0 })} onPointerMove={(e) => drag.x !== null && setDrag({ x: drag.x, dx: e.clientX - drag.x })} onPointerUp={swipeEnd} onPointerLeave={swipeEnd} onPointerCancel={() => setDrag({ x: null, dx: 0 })}>
             <div className="swipe" style={{ transform: `translateX(${drag.dx}px) rotateY(${drag.dx / 8}deg) rotate(${drag.dx / 30}deg)`, transition: drag.x === null ? "transform .3s" : "none" }}>
             <article key={item.id} className="in block arch px-4 pb-5 pt-10 sm:px-5">
