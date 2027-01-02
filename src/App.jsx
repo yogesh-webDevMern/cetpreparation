@@ -1534,6 +1534,7 @@ const A3CSS = `.a3{color:#eef4ff;margin:0 -10px;padding:12px;border-radius:32px;
 .a3 .full3 .frame canvas{width:100%!important;height:100%!important;object-fit:contain;background:#0a0f2e!important}
 .a3 .full3 .hud{flex:none;justify-content:safe center}
 @media (orientation:landscape) and (max-height:520px){.a3 .full3 .flowx{display:none}}
+@media (max-width:640px){.a3{margin:0 -14px;padding:8px 4px;border-radius:20px}.a3 .chip{font-size:.78rem;padding:3px 10px;left:8px;top:8px}.a3 .flowx{grid-auto-flow:row}}
 `;
 
 const Pick = ({ list, i, set }) => list.length > 3 ? (
@@ -1654,11 +1655,11 @@ function Scene3D({ mode, name, src, end, left = [], right = [], kind, info = [],
       const C = cam.current, dt = Math.min(now - prev, 50) / 1000; prev = now;
       age += dt; const grow = 1 - (1 - Math.min(1, age / 1.4)) ** 3, tilt = C.tilt || 0.93;
       if (C.play) { C.t += dt; if (C.x === null) C.a = -0.35 + 0.3 * Math.sin(C.t / 5); }
-      const t = C.t, ca = Math.cos(C.a), sa = Math.sin(C.a), S = 1.75 * C.z, items = [], tags = [];
-      const P = (x, y, z) => { const X = x * ca - y * sa, Y = x * sa + y * ca; const c = Math.cos(tilt), n = Math.sin(tilt), Z = z * grow; return [320 + X * S, 310 + (Y * c - Z * n) * S, Y * n + Z * c]; };
+      const t = C.t, ca = Math.cos(C.a), sa = Math.sin(C.a), R = Math.hypot(132, 152), top = -R * Math.cos(tilt) - 130 * Math.sin(tilt), low = R * Math.cos(tilt) + 26 * Math.sin(tilt), S = Math.min(308 / R, 500 / (low - top)) * C.z, cy = 320 - ((top + low) / 2) * S, items = [], tags = [];
+      const P = (x, y, z) => { const X = x * ca - y * sa, Y = x * sa + y * ca; const c = Math.cos(tilt), n = Math.sin(tilt), Z = z * grow; return [320 + X * S, cy + (Y * c - Z * n) * S, Y * n + Z * c]; };
       const poly = (pts, color, bias = 0) => { const q = pts.map((p) => P(...p)); items.push([q.reduce((s, p) => s + p[2], 0) / q.length + bias, () => { g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fillStyle = g.strokeStyle = color; g.fill(); g.stroke(); }]); };
       const dot = (x, y, z, r, color, bias = 4) => { const p = P(x, y, z); items.push([p[2] + bias, () => { g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fillStyle = color; g.fill(); }]); };
-      const emo = (e, x, y, z, size) => { const p = P(x, y, z); items.push([p[2] + 12, () => { g.font = size * C.z + "px serif"; g.textAlign = "center"; g.fillStyle = "#fff"; g.fillText(e, p[0], p[1]); }]); };
+      const emo = (e, x, y, z, size) => { const p = P(x, y, z); items.push([p[2] + 12, () => { g.font = (size * S) / 1.6 + "px serif"; g.textAlign = "center"; g.fillStyle = "#fff"; g.fillText(e, p[0], p[1]); }]); };
       const tag = (text, x, y, z, color = "#fff") => tags.push([text, P(x, y, z), color]);
       const water = (x, y) => `hsl(${200 + 6 * Math.sin(x / 9 + t * 2)},80%,${47 + 8 * Math.sin(y / 8 - t * 3)}%)`;
       for (let x = -130; x < 130; x += 10) for (let y = -150; y < 150; y += 12) {
@@ -1803,15 +1804,15 @@ function Scene3D({ mode, name, src, end, left = [], right = [], kind, info = [],
         const f = t % 4.5;
         if (f < 0.18) { g.fillStyle = "#ffffff33"; g.fillRect(0, 0, 640, 600); g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.moveTo(150, 0); [[175, 55], [155, 70], [190, 140]].forEach(([x, y]) => g.lineTo(x, y)); g.stroke(); }
       }
-      g.font = "bold 18px Mukta, sans-serif"; g.textAlign = "center";
+      const fs = Math.round(Math.min(27, Math.max(18, (11.5 * 640) / (ref.current.clientWidth || 640)))), bh = fs + 12; g.font = "bold " + fs + "px Mukta, sans-serif"; g.textAlign = "center";
       const used = [];
       tags.forEach(([s, p, c]) => {
-        const w = g.measureText(s).width + 22, x = Math.max(w / 2 + 4, Math.min(636 - w / 2, p[0])); let y = Math.max(28, Math.min(585, p[1] - 30));
-        while (used.some((u) => Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 33)) y += 33;
+        const w = g.measureText(s).width + 22, x = Math.max(w / 2 + 4, Math.min(636 - w / 2, p[0])); let y = Math.max(70, Math.min(585, p[1] - 30));
+        while (used.some((u) => Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < bh + 3)) y += bh + 3;
         used.push([x, y, w]);
         g.strokeStyle = c; g.lineWidth = 1.5; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(x, y); g.stroke();
         g.fillStyle = c; g.beginPath(); g.arc(p[0], p[1], 3.5 + Math.sin(t * 4), 0, 7); g.fill();
-        g.fillStyle = "#071233e6"; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - 20, w, 30, 15); else g.rect(x - w / 2, y - 20, w, 30); g.fill(); g.stroke();
+        g.fillStyle = "#071233e6"; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - bh * 0.68, w, bh, bh / 2); else g.rect(x - w / 2, y - bh * 0.68, w, bh); g.fill(); g.stroke();
         g.fillStyle = c; g.fillText(s, x, y + 1);
       });
       raf = requestAnimationFrame(draw);
