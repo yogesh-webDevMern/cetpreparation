@@ -128,6 +128,40 @@ h1,h2,h3{font-family:'Yatra One',serif}
 .cwheel{position:absolute;bottom:-18px;left:30px;width:30px;height:30px;border-radius:50%;border:4px solid #f6c453;background:conic-gradient(#222 25%,#888 0 50%,#222 0 75%,#888 0)}
 .cwheel.r{left:auto;right:30px}
 .coachbox:hover .cwheel{animation:roll 1s linear infinite}
+.flow{fill:none;stroke:#6fe3ff;stroke-width:8;stroke-linecap:round;stroke-dasharray:10 9;animation:flow 1s linear infinite}
+.flow.thin{stroke-width:3.5;stroke:#1ea7e0;stroke-dasharray:7 5}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.map3d{perspective:1000px}
+.map3d svg{transform:rotateX(12deg);filter:drop-shadow(0 14px 0 #7a4a18) drop-shadow(0 24px 20px rgba(0,0,0,.5))}
+.eco{margin:0 -8px;padding:10px 12px 28px;border-radius:32px;background:#eefaf2;color:#0b3d2a}
+.eco h2,.eco h3{color:inherit;font-family:Mukta,sans-serif;font-weight:800}
+.hero{border-radius:26px;padding:22px;color:#fff;background:linear-gradient(135deg,#0b6e4f,#0e8c8c 55%,#1579c4);box-shadow:0 14px 28px rgba(11,110,79,.35)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;border-radius:99px;background:#d5eedd;margin-top:14px}
+.seg button{border-radius:99px;padding:9px;font-weight:800}
+.seg button.on{background:#0b6e4f;color:#fff;box-shadow:0 6px 14px rgba(11,110,79,.4)}
+.pill{border-radius:99px;padding:8px 16px;font-weight:800;background:#fff;color:#0b3d2a;border:2px solid #bfe3cc;transition:transform .15s}
+.pill:hover{transform:translateY(-2px)}
+.pill.on{background:linear-gradient(135deg,#0b6e4f,#1579c4);color:#fff;border-color:transparent}
+.sea{border-radius:28px;overflow:hidden;margin-top:10px;background:linear-gradient(160deg,#bfeaff,#7fcbee);border:5px solid #fff;box-shadow:0 18px 34px rgba(13,90,130,.3)}
+.ask{margin-top:10px;padding:10px 14px;border-radius:16px;background:#fff3cd;color:#5a3b00;font-size:1.1rem}
+.spot{margin-top:18px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 20px 36px rgba(11,61,42,.22)}
+.row{margin-top:8px;padding:8px 12px;border-radius:14px;background:#eefaf2;font-size:1.15rem}
+.row b{display:block;font-size:.85rem;color:#0b6e4f}
+.num{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#0b6e4f;color:#fff;font-size:1rem;font-weight:800}
+.line{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:18px;background:#fff;color:#0b3d2a;border:2px solid transparent}
+.line.on{border-color:#ff7a00;background:#fff6ec}
+.line small{display:block;opacity:.75}
+.ebtn{border-radius:18px;padding:8px 10px;font-weight:800;background:#fff;color:#0b3d2a;border:2px solid #d5eedd;box-shadow:0 6px 14px rgba(11,61,42,.12);transition:transform .15s}
+.ebtn:hover{transform:translateY(-3px)}
+.ebtn.on{background:linear-gradient(135deg,#0b6e4f,#1579c4);color:#fff;border-color:transparent}
+.ecard{display:block;background:#fff;color:#0b3d2a;border-radius:22px;padding:16px;box-shadow:0 10px 22px rgba(11,61,42,.14)}
+.river{background:linear-gradient(#0b4f6e,#0b5a40);color:#fff;border:4px solid #fff;box-shadow:0 18px 34px rgba(11,61,42,.3)}
+:root,:root[data-theme="dark"],:root[data-theme="light"]{--ink:#eef4ff;--card:#1a2660;--edge:#070d2b;--gold:#5fd9ff}
+body{background:radial-gradient(circle at 20% 0,#2b3a9a,transparent 55%),#101a45 fixed;color:#eef4ff}
+body:before{display:none}
+.clay,.glass{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),#1a2660;color:#eef4ff;border:1px solid rgba(255,255,255,.22);box-shadow:0 7px 0 var(--edge),0 18px 30px rgba(0,0,0,.45)}
+.ticket .stop{color:#ffd27a}
+.flow{fill:none;stroke:#7fe8ff;stroke-width:7;stroke-linecap:round;stroke-dasharray:10 9;animation:flow 1s linear infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
 `;
 // [शब्द, नाम, रंग, SVG आकृति] : पहला मिलने वाला चित्र दिखता है
@@ -1306,6 +1340,433 @@ function JilaDarshan() {
   );
 }
 
+// समूह|नदी|उद्गम|अंत|बाईं सहायक|दाईं सहायक|समझ|याद रखें
+const RIVERS = `राज|चम्बल|जानापाव पहाड़ी (म.प्र.)|यमुना (इटावा)|बनास,बामनी,मेज|कालीसिंध,पार्वती|राजस्थान की एकमात्र प्रमुख बारहमासी नदी, जो दक्षिण से उत्तर-पूर्व बहती है। चूलिया जलप्रपात इसी पर है।|बाईं: ब-बा-मे (बनास, बामनी, मेज); दाईं: का-पा
+राज|बनास|खमनोर की पहाड़ियाँ|चम्बल (सवाई माधोपुर)|कोठारी,खारी,डाई,मांशी,मोरेल|बेड़च,मेनाल|पूरी तरह राजस्थान में बहने वाली सबसे लम्बी नदी। इसे 'वन की आशा' कहते हैं।|दाईं तरफ केवल बेड़च और मेनाल याद रखें, बाकी बाईं
+राज|लूनी|नाग पहाड़ (अजमेर)|कच्छ का रण|लीलड़ी,सूकड़ी,मीठड़ी,बांडी,जवाई,सागी|जोजड़ी|पश्चिमी राजस्थान की प्रमुख नदी। बालोतरा के बाद पानी खारा हो जाता है।|दाईं ओर से सिर्फ जोजड़ी
+राज|माही|विंध्याचल (म.प्र.)|खंभात की खाड़ी|अनास,चाप|सोम (जाखम सहित)|कर्क रेखा को दो बार काटती है। बेणेश्वर में सोम-माही-जाखम संगम है।|सो-जा बेणेश्वर में मिलते हैं
+भारत|गंगा|गंगोत्री हिमनद|बंगाल की खाड़ी|रामगंगा,गोमती,घाघरा,गंडक,कोसी,महानंदा|यमुना,सोन|देवप्रयाग में भागीरथी और अलकनंदा मिलकर गंगा कहलाती हैं।|दाईं: यमुना और सोन
+भारत|यमुना|यमुनोत्री|गंगा (प्रयागराज)|हिंडन|चम्बल,बेतवा,केन|गंगा की सबसे लम्बी सहायक नदी।|च-बे-के
+भारत|सिंधु|मानसरोवर के पास|अरब सागर|झेलम,चिनाब,रावी,ब्यास,सतलुज|श्योक,गिलगित,काबुल|सिंधु जल संधि 1960: रावी, ब्यास, सतलुज भारत को मिलीं।|झे-चि-रा-ब्या-स
+भारत|ब्रह्मपुत्र|मानसरोवर के पास|बंगाल की खाड़ी|धनसिरी,कोपिली|सुबनसिरी,कामेंग,मानस,तीस्ता|तिब्बत में सांगपो कहलाती है। माजुली द्वीप इसी पर है।|सु-का-मा-ती दाईं ओर
+भारत|गोदावरी|त्र्यंबक (नासिक)|बंगाल की खाड़ी|पूर्णा,प्राणहिता,इंद्रावती,सबरी|प्रवरा,मंजरा|प्रायद्वीप की सबसे लम्बी नदी, 'दक्षिण गंगा'।|दाईं: प्र-म
+भारत|कृष्णा|महाबलेश्वर|बंगाल की खाड़ी|भीमा,मूसी|कोयना,घाटप्रभा,मालप्रभा,तुंगभद्रा|नागार्जुन सागर बाँध इसी पर है।|बाईं: भी-मू
+भारत|कावेरी|ब्रह्मगिरि|बंगाल की खाड़ी|हेमावती,शिम्शा,अर्कावती|काबिनी,भवानी,अमरावती|दोनों मानसून से पानी मिलने के कारण प्रवाह अपेक्षाकृत नियमित।|दाईं: का-भ-अ
+भारत|नर्मदा|अमरकंटक|खंभात की खाड़ी|तवा,शक्कर,बरनर|हिरन,कोलार|भ्रंश घाटी में पश्चिम की ओर बहती है और डेल्टा नहीं बनाती।|तवा सबसे बड़ी बाईं सहायक
+भारत|महानदी|सिहावा (छत्तीसगढ़)|बंगाल की खाड़ी|शिवनाथ,हसदेव,मांड,ईब|ओंग,तेल|हीराकुंड बाँध इसी पर है।|दाईं: ओंग, तेल`.split("\n").map((l) => l.split("|"));
+
+const SPOTS = {
+"झीलें":["#38d9ff","सांभर:26.9,75.1:सबसे बड़ी खारी झील; नमक उत्पादन|डीडवाना:27.4,74.6:खारी झील; सोडियम सल्फेट|पचपदरा:25.9,72.3:खारी झील, बालोतरा|लूणकरणसर:28.5,73.7:खारी झील, बीकानेर|जयसमंद:24.25,73.95:मीठे पानी की बड़ी कृत्रिम झील; महाराणा जयसिंह|राजसमंद:25.07,73.9:महाराणा राजसिंह; राज प्रशस्ति|पिछोला:24.57,73.68:उदयपुर; जगमंदिर और जगनिवास|आनासागर:26.4,74.68:अर्णोराज ने बनवाई, अजमेर|पुष्कर:26.52,74.5:पवित्र झील; ब्रह्मा मंदिर|नक्की:24.59,72.72:माउंट आबू|सिलीसेढ़:27.53,76.53:अलवर|कोलायत:27.85,72.95:कपिल मुनि से जुड़ी, बीकानेर"],
+"अभयारण्य":["#7dff8a","मरु उद्यान:26.6,70.7:गोडावण; जैसलमेर-बाड़मेर|तालछापर:27.8,74.45:काले हिरण, चूरू|केवलादेव:27.16,77.52:पक्षी विहार; विश्व धरोहर|रणथम्भौर:26,76.5:बाघ; सवाई माधोपुर|सरिस्का:27.33,76.4:बाघ; अलवर|मुकुंदरा:24.8,75.9:बाघ रिजर्व; कोटा क्षेत्र|रामगढ़ विषधारी:25.6,75.7:बाघ रिजर्व; बूंदी|कुम्भलगढ़:25.2,73.55:भेड़िये के लिए प्रसिद्ध|माउंट आबू:24.7,72.85:जंगली मुर्गा|सीतामाता:24.2,74.6:उड़न गिलहरी, चौसिंगा|गजनेर:27.95,73.1:बटबड़ (रेत का तीतर)|बस्सी:25,74.75:चित्तौड़गढ़|फुलवारी की नाल:24.3,73.2:उदयपुर क्षेत्र|बंध बारेठा:26.98,77.3:भरतपुर|टॉडगढ़ रावली:25.7,73.95:अरावली का वन क्षेत्र"],
+"बाँध":["#ffd84d","राणा प्रताप सागर:24.92,75.55:चम्बल; रावतभाटा|जवाहर सागर:25.07,75.68:चम्बल; कोटा|कोटा बैराज:25.2,75.83:चम्बल; सिंचाई बैराज|बीसलपुर:25.92,75.45:बनास; टोंक|ईसरदा:26.2,75.9:बनास|माही बजाज सागर:23.62,74.55:माही; बांसवाड़ा|जाखम:24.15,74.6:जाखम; प्रतापगढ़|जवाई:25.1,73.15:लूनी की सहायक जवाई; पाली|पांचना:26.6,77:करौली|सेई:24.6,73.2:पानी जवाई बाँध में|मेजा:25.4,74.45:कोठारी नदी; भीलवाड़ा"]};
+
+// नाम|अक्षांश,देशांतर|राज्य / नदी|खास बात|चित्र
+const ECO = {
+"अभयारण्य": { "भारत": `काजीरंगा|26.6,93.4|असम|एक सींग वाला गैंडा|rhino
+गिर|21.1,70.8|गुजरात|एशियाई शेर का एकमात्र प्राकृतिक घर|lion
+सुंदरबन|21.9,88.8|पश्चिम बंगाल|रॉयल बंगाल टाइगर, मैंग्रोव|tiger
+जिम कॉर्बेट|29.5,78.8|उत्तराखंड|पहला राष्ट्रीय उद्यान, 1936|tiger
+कान्हा|22.3,80.6|मध्य प्रदेश|कड़ी जमीन वाला बारहसिंगा|deer
+बांधवगढ़|23.7,81|मध्य प्रदेश|अधिक बाघ घनत्व|tiger
+कूनो|25.7,77.1|मध्य प्रदेश|चीता पुनर्वास, 2022|lion
+पन्ना|24.7,80|मध्य प्रदेश|बाघ, केन नदी|tiger
+पेरियार|9.5,77.2|केरल|हाथी और झील|elephant
+साइलेंट वैली|11.1,76.4|केरल|शेर जैसी पूँछ वाला बंदर|tree
+बांदीपुर|11.7,76.6|कर्नाटक|हाथी और बाघ|elephant
+नागरहोल|12.1,76.1|कर्नाटक|हाथी, काबिनी क्षेत्र|elephant
+मुदुमलाई|11.5,76.9|तमिलनाडु|हाथी गलियारा|elephant
+नागार्जुनसागर श्रीशैलम|16.1,78.9|आंध्र व तेलंगाना|बड़ा बाघ रिजर्व|tiger
+ताडोबा|20.2,79.3|महाराष्ट्र|बाघ|tiger
+संजय गांधी|19.2,72.9|महाराष्ट्र|महानगर के बीच तेंदुआ|tree
+इंद्रावती|19.2,80.9|छत्तीसगढ़|जंगली भैंसा|deer
+सिमलीपाल|21.8,86.3|ओडिशा|काले रंग के बाघ|tiger
+भितरकनिका|20.7,86.9|ओडिशा|खारे पानी के मगरमच्छ|croc
+पलामू|23.9,84.1|झारखंड|बाघ रिजर्व|tiger
+वाल्मीकि|27.4,84.1|बिहार|बिहार का बाघ रिजर्व|tiger
+दुधवा|28.5,80.7|उत्तर प्रदेश|दलदली बारहसिंगा|deer
+राजाजी|30,78.2|उत्तराखंड|हाथी|elephant
+फूलों की घाटी|30.7,79.6|उत्तराखंड|अल्पाइन फूल|tree
+ग्रेट हिमालयन|31.7,77.5|हिमाचल प्रदेश|पश्चिमी ट्रैगोपन|bird
+हेमिस|34,77.3|लद्दाख|हिम तेंदुआ|hill
+दाचीगाम|34.15,75|जम्मू-कश्मीर|हंगुल (कश्मीरी हिरण)|deer
+मानस|26.7,91|असम|जंगली भैंसा, पिग्मी हॉग|rhino
+नामदफा|27.5,96.4|अरुणाचल प्रदेश|चार बड़ी बिल्ली प्रजातियाँ|tiger
+केइबुल लामजाओ|24.5,93.8|मणिपुर|तैरता उद्यान, संगाई हिरण|deer`,
+"राजस्थान": `रणथम्भौर|26,76.5|सवाई माधोपुर|बाघ, 1973 से प्रोजेक्ट टाइगर|tiger
+सरिस्का|27.33,76.4|अलवर|बाघ पुनर्वास|tiger
+मुकुंदरा|24.8,75.9|कोटा क्षेत्र|बाघ रिजर्व, 2013|tiger
+रामगढ़ विषधारी|25.6,75.7|बूंदी|बाघ रिजर्व, 2022|tiger
+केवलादेव|27.16,77.52|भरतपुर|पक्षी विहार, विश्व धरोहर|bird
+मरु उद्यान|26.6,70.7|जैसलमेर-बाड़मेर|गोडावण|camel
+तालछापर|27.8,74.45|चूरू|काले हिरण|deer
+कुम्भलगढ़|25.2,73.55|राजसमंद क्षेत्र|भेड़िया|hill
+माउंट आबू|24.7,72.85|सिरोही|जंगली मुर्गा|bird
+सीतामाता|24.2,74.6|प्रतापगढ़|उड़न गिलहरी, चौसिंगा|tree
+गजनेर|27.95,73.1|बीकानेर|बटबड़ (रेत का तीतर)|bird
+बस्सी|25,74.75|चित्तौड़गढ़|वन्यजीव अभयारण्य|deer
+फुलवारी की नाल|24.3,73.2|उदयपुर|घना वन क्षेत्र|tree
+बंध बारेठा|26.98,77.3|भरतपुर|पक्षी|bird
+टॉडगढ़ रावली|25.7,73.95|अरावली|पहाड़ी वन|hill` },
+"बाँध": { "भारत": `टिहरी|30.4,78.5|भागीरथी, उत्तराखंड|भारत का सबसे ऊँचा बाँध
+भाखड़ा|31.4,76.4|सतलुज, हिमाचल|गोविन्द सागर जलाशय
+पौंग|32,75.9|ब्यास, हिमाचल|महाराणा प्रताप सागर
+रिहंद|24.2,83|रिहंद, उत्तर प्रदेश|गोविन्द बल्लभ पंत सागर
+हीराकुंड|21.5,83.9|महानदी, ओडिशा|भारत के सबसे लम्बे बाँधों में
+गांधी सागर|24.7,75.55|चम्बल, मध्य प्रदेश|चम्बल का पहला बड़ा बाँध
+सरदार सरोवर|21.8,73.7|नर्मदा, गुजरात|लाभ: गुजरात, म.प्र., महाराष्ट्र, राजस्थान
+इंदिरा सागर|22.3,76.5|नर्मदा, मध्य प्रदेश|बहुत बड़ा जलाशय
+उकाई|21.25,73.6|तापी, गुजरात|बहुउद्देशीय
+कोयना|17.4,73.75|कोयना, महाराष्ट्र|जलविद्युत
+जायकवाड़ी|19.5,75.4|गोदावरी, महाराष्ट्र|नाथसागर जलाशय
+अलमट्टी|16.3,75.9|कृष्णा, कर्नाटक|सिंचाई व बिजली
+नागार्जुन सागर|16.6,79.3|कृष्णा, तेलंगाना-आंध्र|बड़ा पत्थर-चिनाई बाँध
+तुंगभद्रा|15.3,76.3|तुंगभद्रा, कर्नाटक|कृष्णा की सहायक पर
+कृष्णराज सागर|12.4,76.6|कावेरी, कर्नाटक|वृंदावन गार्डन
+मेट्टूर|11.8,77.8|कावेरी, तमिलनाडु|स्टेनली जलाशय
+इडुक्की|9.85,76.97|पेरियार, केरल|आर्च बाँध
+पोलावरम|17.25,81.65|गोदावरी, आंध्र प्रदेश|बहुउद्देशीय परियोजना`,
+"राजस्थान": `राणा प्रताप सागर|24.92,75.55|चम्बल, चित्तौड़गढ़|रावतभाटा के पास
+जवाहर सागर|25.07,75.68|चम्बल, कोटा|पिकअप बाँध
+कोटा बैराज|25.2,75.83|चम्बल, कोटा|सिंचाई
+बीसलपुर|25.92,75.45|बनास, टोंक|जयपुर-अजमेर को पेयजल
+ईसरदा|26.2,75.9|बनास|पेयजल परियोजना
+माही बजाज सागर|23.62,74.55|माही, बांसवाड़ा|आदिवासी अंचल की परियोजना
+जाखम|24.15,74.6|जाखम, प्रतापगढ़|सिंचाई
+जवाई|25.1,73.15|जवाई, पाली|पश्चिमी राजस्थान का बड़ा बाँध
+पांचना|26.6,77|करौली|मिट्टी का बाँध
+सेई|24.6,73.2|उदयपुर|पानी जवाई बाँध में
+मेजा|25.4,74.45|कोठारी, भीलवाड़ा|पेयजल व सिंचाई` },
+"झीलें": { "भारत": `चिल्का|19.7,85.3|ओडिशा|सबसे बड़ी तटीय लैगून
+वुलर|34.4,74.6|जम्मू-कश्मीर|बड़ी मीठे पानी की झील
+डल|34.1,74.9|श्रीनगर|शिकारा और तैरते बाग
+पैंगोंग|33.75,78.7|लद्दाख|ऊँचाई पर खारी झील
+लोकटक|24.55,93.8|मणिपुर|फुमदी (तैरते द्वीप)
+सांभर|26.9,75.1|राजस्थान|सबसे बड़ी अंतर्देशीय खारी झील
+लोनार|19.98,76.5|महाराष्ट्र|क्रेटर झील
+कोलेरू|16.6,81.2|आंध्र प्रदेश|कृष्णा-गोदावरी डेल्टा के बीच
+पुलिकट|13.6,80.2|आंध्र व तमिलनाडु|लैगून; श्रीहरिकोटा के पास
+वेम्बनाड|9.6,76.4|केरल|भारत की सबसे लम्बी झील`,
+"राजस्थान": SPOTS["झीलें"][1].split("|").map((s) => { const [n, c, i] = s.split(":"); return [n, c, "राजस्थान", i].join("|"); }).join("\n") }
+};
+
+const Info = ({ title, children }) => <div className="ecard rounded-3xl p-4 mt-5"><h4 className="text-xl font-bold">{title}</h4>{children}</div>;
+const Band = ({ items }) => (
+  <div className="dia flex items-end gap-1">{items.map(([n, h, c, t]) => <div key={n} className="flex-1 text-center"><div className="slab flex items-center justify-center" style={{ height: h, background: c, maxWidth: "none" }}>{n}</div><p className="text-xs mt-4">{t}</p></div>)}</div>
+);
+
+const A3CSS = `.a3{color:#eef4ff;margin:0 -10px;padding:12px;border-radius:32px;overflow:hidden;background:radial-gradient(900px 420px at 0 0,#3b2fb8aa,transparent),radial-gradient(700px 500px at 100% 40%,#00a3a3aa,transparent),#0b1030}
+.a3 h3{text-align:center;font-family:Mukta,sans-serif;font-weight:800;margin:14px 0 8px}
+.ahead{text-align:center;padding:10px 0 4px}
+.ahead h2{font:800 2.5rem/1.25 Mukta,sans-serif;background:linear-gradient(90deg,#5ff2d6,#8fb8ff,#ff8fc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ahead p{opacity:.75}
+.badge{font-size:.75rem;font-weight:800;letter-spacing:2px;border:1px solid #ffffff40;border-radius:99px;padding:2px 12px}
+.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;padding:8px;border-radius:26px;background:#ffffff10;border:1px solid #ffffff26}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:18px;font-weight:800;font-size:.82rem;transition:transform .2s,background .2s}
+.dock i{font-style:normal;font-size:1.7rem}
+.dock button.on{background:linear-gradient(160deg,#5ff2d6,#5b8cff);color:#08102e;transform:translateY(-4px);box-shadow:0 10px 22px #3fd8e066}
+.seg3{display:flex;gap:4px;padding:5px;margin:10px 0;border-radius:99px;background:#ffffff10;border:1px solid #ffffff26}
+.seg3 button{flex:1;border-radius:99px;padding:8px;font-weight:800;font-size:.95rem}
+.seg3 button.on{background:#fff;color:#101a45;box-shadow:0 6px 16px #0006}
+.picker{display:flex;align-items:center;gap:6px;margin:10px 0}
+.rail-p{position:relative;flex:1;display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;padding:4px 2px 8px;scrollbar-width:none}
+.arrow{flex:none;width:38px;height:38px;border-radius:50%;background:#ffffff1c;border:1px solid #ffffff40;font-size:1.5rem;line-height:1}
+.chipb{flex:none;white-space:nowrap;font-weight:700;color:#eef4ff;background:#ffffff12;border:1px solid #ffffff2e;border-radius:99px;padding:7px 16px;transition:transform .15s}
+.chipb:hover{transform:translateY(-2px)}
+.chipb.on{background:linear-gradient(135deg,#ffb238,#ff4f93);border-color:transparent;color:#fff;box-shadow:0 8px 18px #ff4f9366}
+.stage3{position:relative;border-radius:30px;border:1px solid #ffffff2e;overflow:hidden;background:radial-gradient(closest-side at 50% 62%,#3ee7ff33,transparent),linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/28px 28px,linear-gradient(#17205a,#0a0f2c);box-shadow:inset 0 0 60px #0008,0 20px 40px #0008}
+.view{height:410px;perspective:1100px;touch-action:pan-y;cursor:grab;display:grid;place-items:center;user-select:none}
+@media(max-width:420px){.view{zoom:.86}}
+.world{position:relative;width:260px;height:300px;transform-style:preserve-3d;filter:none}
+.world div{transform-style:preserve-3d;box-sizing:border-box}
+.fc{position:absolute;border:1px solid #ffffff30;border-radius:3px}
+.ctrl{display:flex;justify-content:center;gap:8px;padding:0 0 12px}
+.ctrl button{min-width:46px;border-radius:99px;padding:6px 16px;font-weight:800;background:#ffffff1a;border:1px solid #ffffff38}
+.bill{position:absolute;width:150px;margin-left:-75px;text-align:center;transform-origin:50% 100%;pointer-events:none;line-height:1.2}
+.bill i{display:block;font-style:normal;filter:drop-shadow(0 8px 6px #0009)}
+.bill b{display:inline-block;font-size:12px;color:#0b1030;background:#fffffff2;border-radius:99px;padding:1px 9px;margin-top:2px;box-shadow:0 5px 12px #0007}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bento div{border-radius:20px;padding:12px 14px;background:linear-gradient(150deg,#ffffff1f,#ffffff08);border:1px solid #ffffff2a;border-top:3px solid #5ff2d6}
+.bento div:nth-child(3n+2){border-top-color:#ffb238}
+.bento div:nth-child(3n){border-top-color:#ff5d8f}
+.bento .wide{grid-column:1/-1}
+.bento small{display:block;color:#9fb4ff;font-weight:700}
+.bento b{font-size:1.1rem;line-height:1.35}
+.info3{background:#ffffff10;border:1px solid #ffffff2a;border-radius:20px;padding:12px 14px;margin-top:10px}
+.info3 b{color:#5ff2d6}`;
+
+const Pick = ({ list, i, set }) => list.length > 3 ? (
+  <div className="picker">
+    <button className="arrow" aria-label="पिछला" onClick={() => set((i - 1 + list.length) % list.length)}>‹</button>
+    <div className="rail-p">{list.map((n, k) => <button key={n} ref={k === i ? (el) => el && (el.parentNode.scrollLeft = el.offsetLeft - el.parentNode.clientWidth / 2 + el.clientWidth / 2) : null} className={"chipb " + (k === i ? "on" : "")} onClick={() => set(k)}>{n}</button>)}</div>
+    <button className="arrow" aria-label="अगला" onClick={() => set((i + 1) % list.length)}>›</button>
+  </div>
+) : <div className="seg3">{list.map((n, k) => <button key={n} className={k === i ? "on" : ""} onClick={() => set(k)}>{n}</button>)}</div>;
+const Card = ({ rows }) => <div className="bento" aria-live="polite">{rows.map(([k, v]) => <div key={k} className={String(v).length > 34 ? "wide" : ""}><small>{k}</small><b>{v}</b></div>)}</div>;
+const Reg = ({ g, set }) => <Pick list={["🇮🇳 भारत", "🐪 राजस्थान"]} i={g} set={set} />;
+
+function Box({ x, y, w, d, h, z = 0, c, children, onClick }) {
+  const f = (s, dark) => <div className="fc" style={{ background: c, filter: `brightness(${dark})`, ...s }} />;
+  return (
+    <div onClick={onClick} style={{ position: "absolute", left: x, top: y, width: w, height: d, transform: `translateZ(${z}px)` }}>
+      {f({ left: 0, bottom: 0, width: w, height: h, transformOrigin: "bottom", transform: "rotateX(-90deg)" }, 0.75)}
+      {f({ left: 0, top: 0, width: w, height: h, transformOrigin: "top", transform: "rotateX(90deg)" }, 0.6)}
+      {f({ left: 0, top: 0, width: h, height: d, transformOrigin: "left", transform: "rotateY(-90deg)" }, 0.65)}
+      {f({ right: 0, top: 0, width: h, height: d, transformOrigin: "right", transform: "rotateY(90deg)" }, 0.85)}
+      <div className="fc" style={{ left: 0, top: 0, width: w, height: d, background: c, transform: `translateZ(${h}px)` }}>{children}</div>
+    </div>
+  );
+}
+const Tag = ({ x, y, z = 0, rz, icon, text, size = 28 }) => (
+  <div className="bill" style={{ left: x, bottom: 300 - y, transform: `translateZ(${z}px) rotateZ(${-rz}deg) rotateX(-90deg)` }}>
+    {icon && <i style={{ fontSize: size }}>{icon}</i>}{text && <b>{text}</b>}
+  </div>
+);
+function Stage({ children, label }) {
+  const [rz, setRz] = useState(-24);
+  const [last, setLast] = useState(null);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let t = 0;
+    const id = setInterval(() => { t += 0.04; setRz(-24 + Math.sin(t) * 22); }, 60);
+    return () => clearInterval(id);
+  }, [auto]);
+  const turn = (d) => { setAuto(false); setRz((r) => r + d); };
+  return (
+    <div className="stage3">
+      <div className="view" role="img" aria-label={label} onPointerDown={(e) => { setAuto(false); setLast(e.clientX); }}
+        onPointerMove={(e) => { if (last === null) return; turn(-(e.clientX - last) * 0.5); setLast(e.clientX); }}
+        onPointerUp={() => setLast(null)} onPointerLeave={() => setLast(null)}>
+        <div className="world" style={{ transform: `rotateX(56deg) rotateZ(${rz}deg)` }}>{children(rz)}</div>
+      </div>
+      <div className="ctrl"><button aria-label="बाएँ घुमाएँ" onClick={() => turn(30)}>⟲</button><button onClick={() => setAuto(!auto)}>{auto ? "❚❚ रोकें" : "▶ घुमाएँ"}</button><button aria-label="दाएँ घुमाएँ" onClick={() => turn(-30)}>⟳</button></div>
+    </div>
+  );
+}
+
+const HIM = "❄️ हिमालयी (हिमनद/बर्फ पोषित)", PEN = "🌧️ प्रायद्वीपीय / वर्षा पोषित";
+const isHim = (n) => ["गंगा", "यमुना", "सिंधु", "ब्रह्मपुत्र", "भागीरथी", "सतलुज", "ब्यास", "रावी", "चिनाब"].includes(n);
+const MORE = `राज|घग्घर|शिवालिक (हिमाचल)|रेत में, आगे पाकिस्तान|||आंतरिक अपवाह; कालीबंगा इसी क्षेत्र में|'मृत नदी'
+राज|कांतली|खंडेला पहाड़ियाँ (सीकर)|रेत में विलीन|||आंतरिक अपवाह; गणेश्वर सभ्यता|शेखावाटी की नदी
+राज|बाणगंगा|बैराठ की पहाड़ियाँ|यमुना|||जयपुर, दौसा, भरतपुर से बहती है|अर्जुन की गंगा
+राज|साबरमती|उदयपुर की अरावली|खंभात की खाड़ी|हाथमती,वात्रक|सेई|गुजरात में मुख्य बहाव|अहमदाबाद इसी पर
+भारत|तापी|मुलताई (म.प्र.)|खंभात की खाड़ी|पूर्णा,गिरना|अनेर|पश्चिम बहने वाली; उकाई बाँध|सूरत इसी पर`.split("\n").map((l) => l.split("|"));
+
+function Rivers() {
+  const [g, setG] = useState(0);
+  const [i, setI] = useState(0);
+  const list = RIVERS.concat(MORE).filter((r) => r[0] === (g ? "राज" : "भारत"));
+  const [, name, src, end, l, r, note, tip] = list[i];
+  const sides = [l.split(",").filter(Boolean), r.split(",").filter(Boolean)];
+  return (
+    <div>
+      <Reg g={g} set={(v) => { setG(v); setI(0); }} />
+      <Pick list={list.map((x) => x[1])} i={i} set={setI} />
+      <h3 className="text-2xl">{name} · <span className="text-base">{isHim(name) ? HIM : PEN}</span></h3>
+      <Stage label={name + " नदी तंत्र"}>{(rz) => <>
+        <Box x={0} y={0} w={260} d={300} h={18} c="#3f8f5f">
+          <svg viewBox="0 0 260 300" width="100%" height="100%" fill="none">
+            <rect width="260" height="34" fill="#1769b5" />
+            <path d="M130 282C100 220 165 170 130 110S130 50 130 20" stroke="#0b3f7a" strokeWidth="18" />
+            <path className="flow" d="M130 282C100 220 165 170 130 110S130 50 130 20" />
+            {sides.map((sl, s) => sl.map((n, k) => { const y = 245 - k * (190 / sl.length) - s * 20; return <path key={n} d={`M${s ? 235 : 25} ${y + 25}Q${s ? 175 : 85} ${y + 20} 130 ${y - 15}`} stroke={s ? "#ffd27a" : "#ff9ab8"} strokeWidth="5" strokeDasharray="9 6" />; }))}
+          </svg>
+        </Box>
+        {sides.map((sl, s) => sl.map((n, k) => <Tag key={n} rz={rz} x={s ? 235 : 25} y={270 - k * (190 / sl.length) - s * 20} z={20} text={n} />))}
+        <Tag rz={rz} x={130} y={292} z={18} icon="⛰️" text={"उद्गम: " + src} />
+        <Tag rz={rz} x={130} y={8} z={18} icon="🌊" text={end} />
+      </>}</Stage>
+      <p className="text-center">गुलाबी = बाईं सहायक, पीली = दाईं सहायक</p>
+      <Card rows={[["उद्गम", src], ["अंत", end], ["बाईं", l || "—"], ["दाईं", r || "—"], ["समझो", note], ["याद रखो", tip]]} />
+    </div>
+  );
+}
+
+// बाँध|नदी|जिला|राज्य|प्रकार(g गुरुत्व, e मिट्टी-पत्थर, a आर्च)|खास
+const DAMS = [`टिहरी|भागीरथी|टिहरी गढ़वाल|उत्तराखंड|e|भारत का सबसे ऊँचा, लगभग 260 मी.
+भाखड़ा|सतलुज|बिलासपुर|हिमाचल प्रदेश|g|गोविन्द सागर जलाशय
+नांगल|सतलुज|रूपनगर|पंजाब|g|भाखड़ा से नीचे
+पंडोह|ब्यास|मंडी|हिमाचल प्रदेश|e|ब्यास-सतलुज लिंक
+पौंग|ब्यास|कांगड़ा|हिमाचल प्रदेश|e|इंदिरा गांधी नहर को पानी में सहायक
+रणजीत सागर|रावी|पठानकोट|पंजाब|e|थीन बाँध
+बगलिहार|चिनाब|रामबन|जम्मू-कश्मीर|g|जलविद्युत
+सलाल|चिनाब|रियासी|जम्मू-कश्मीर|e|जलविद्युत
+रिहंद|रिहंद|सोनभद्र|उत्तर प्रदेश|g|गोविन्द बल्लभ पंत सागर
+हीराकुंड|महानदी|संबलपुर|ओडिशा|e|भारत के सबसे लम्बे बाँधों में
+सरदार सरोवर|नर्मदा|नर्मदा|गुजरात|g|4 राज्यों को लाभ
+इंदिरा सागर|नर्मदा|खंडवा|मध्य प्रदेश|g|बड़ा जलाशय
+ओंकारेश्वर|नर्मदा|खंडवा|मध्य प्रदेश|g|तीर्थ के पास
+बरगी|नर्मदा|जबलपुर|मध्य प्रदेश|g|रानी अवंतीबाई सागर
+उकाई|तापी|तापी|गुजरात|e|बहुउद्देशीय
+कोयना|कोयना|सतारा|महाराष्ट्र|g|जलविद्युत
+जायकवाड़ी|गोदावरी|छत्रपति संभाजीनगर|महाराष्ट्र|e|नाथसागर
+श्रीराम सागर|गोदावरी|निज़ामाबाद|तेलंगाना|g|सिंचाई
+अलमट्टी|कृष्णा|विजयपुरा-बागलकोट|कर्नाटक|g|सिंचाई व बिजली
+श्रीशैलम|कृष्णा|नंद्याल-नागरकुरनूल|आंध्र-तेलंगाना|g|जलविद्युत
+नागार्जुन सागर|कृष्णा|पलनाडु-नलगोंडा|आंध्र-तेलंगाना|g|पत्थर-चिनाई बाँध
+कृष्णराज सागर|कावेरी|मंड्या|कर्नाटक|g|वृंदावन गार्डन
+मेट्टूर|कावेरी|सेलम|तमिलनाडु|g|स्टेनली जलाशय
+इडुक्की|पेरियार|इडुक्की|केरल|a|प्रसिद्ध आर्च बाँध`, `गांधी सागर|चम्बल|मंदसौर|मध्य प्रदेश|g|चम्बल परियोजना का पहला बाँध
+राणा प्रताप सागर|चम्बल|चित्तौड़गढ़|राजस्थान|g|रावतभाटा के पास
+जवाहर सागर|चम्बल|कोटा|राजस्थान|g|पिकअप बाँध
+कोटा बैराज|चम्बल|कोटा|राजस्थान|g|सिंचाई, जल विद्युत नहीं
+बीसलपुर|बनास|टोंक|राजस्थान|g|जयपुर-अजमेर को पेयजल
+ईसरदा|बनास|सवाई माधोपुर-टोंक|राजस्थान|g|पेयजल
+माही बजाज सागर|माही|बांसवाड़ा|राजस्थान|e|आदिवासी अंचल की परियोजना
+जाखम|जाखम|प्रतापगढ़|राजस्थान|g|सिंचाई
+जवाई|जवाई|पाली|राजस्थान|g|पश्चिमी राजस्थान का बड़ा बाँध
+मेजा|कोठारी|भीलवाड़ा|राजस्थान|e|पेयजल व सिंचाई
+पांचना|गंभीर क्षेत्र|करौली|राजस्थान|e|मिट्टी का बाँध
+सेई|सेई|उदयपुर|राजस्थान|g|पानी जवाई बाँध में`].map((s) => s.split("\n").map((l) => l.split("|")));
+const KIND = { g: ["गुरुत्व बाँध", "अपने वज़न से पानी रोकता है", "#c3cbe0"], e: ["मिट्टी-पत्थर बाँध", "चौड़ी ढलवाँ दीवार", "#b98a55"], a: ["आर्च बाँध", "मुड़ी दीवार दबाव पहाड़ियों पर भेजती है", "#e3e8f5"] };
+
+function Dams() {
+  const [g, setG] = useState(0);
+  const [f, setF] = useState(0);
+  const [i, setI] = useState(0);
+  const list = DAMS[g].filter((d) => !f || isHim(d[1]) === (f === 1));
+  const [name, river, district, state, k, note] = list[Math.min(i, list.length - 1)];
+  const [kind, how, col] = KIND[k];
+  return (
+    <div>
+      <Reg g={g} set={(v) => { setG(v); setF(0); setI(0); }} />
+      {g === 0 && <Pick list={["सभी", "❄️ हिमनद वाली नदी", "🌧️ प्रायद्वीपीय नदी"]} i={f} set={(v) => { setF(v); setI(0); }} />}
+      <Pick list={list.map((d) => d[0])} i={i} set={setI} />
+      <h3 className="text-2xl">{name} बाँध</h3>
+      <Stage label={name + " बाँध, " + river + " नदी, " + district + ", " + state}>{(rz) => <>
+        <Box x={0} y={0} w={260} d={300} h={10} c="#3f8f5f" />
+        <Box x={0} y={0} w={40} d={130} h={80} z={10} c="#6f8f5a" /><Box x={220} y={0} w={40} d={130} h={80} z={10} c="#6f8f5a" />
+        <Box x={40} y={0} w={180} d={120} h={44} z={10} c="#1e88d2" />
+        <Box x={40} y={120} w={180} d={k === "e" ? 46 : 22} h={66} z={10} c={col} />
+        <Box x={105} y={166} w={50} d={134} h={6} z={10} c="#35c3e8" />
+        <Box x={165} y={180} w={46} d={40} h={26} z={10} c="#e0742f" />
+        <Tag rz={rz} x={130} y={45} z={60} icon="💧" text={"जलाशय · " + river + " नदी"} />
+        <Tag rz={rz} x={130} y={135} z={82} text={"🧱 " + name} />
+        <Tag rz={rz} x={45} y={210} z={14} icon="📍" text={"जिला: " + district} />
+        <Tag rz={rz} x={215} y={255} z={14} icon="🗺️" text={"राज्य: " + state} />
+        <Tag rz={rz} x={190} y={198} z={38} icon="⚡" size={20} />
+      </>}</Stage>
+      <Card rows={[["नदी", river + " (" + (isHim(river) ? HIM : PEN) + ")"], ["जिला, राज्य", district + ", " + state], ["प्रकार", kind + ": " + how], ["याद रखो", note]]} />
+      <h3 className="text-xl mt-5">एक नज़र में: नदी → बाँध → जिला</h3>
+      {[...new Set(list.map((d) => d[1]))].map((rv) => (
+        <div key={rv} className="info3"><b>{isHim(rv) ? "❄️" : "🌧️"} {rv}</b>
+          <div className="flex flex-wrap gap-2 mt-1">{list.map((d, n) => d[1] === rv && <button key={d[0]} onClick={() => setI(n)} className="chipb">{d[0]} <small>({d[2]})</small></button>)}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const DIST = { "काजीरंगा": "गोलाघाट-नागांव", "गिर": "जूनागढ़-गिर सोमनाथ", "सुंदरबन": "24 परगना", "जिम कॉर्बेट": "नैनीताल-पौड़ी", "कान्हा": "मंडला-बालाघाट", "पेरियार": "इडुक्की", "हेमिस": "लेह", "केइबुल लामजाओ": "बिष्णुपुर", "बांधवगढ़": "उमरिया", "कूनो": "श्योपुर", "पन्ना": "पन्ना-छतरपुर", "साइलेंट वैली": "पलक्कड़", "बांदीपुर": "चामराजनगर", "नागरहोल": "मैसूरु-कोडगु", "मुदुमलाई": "नीलगिरि", "नागार्जुनसागर श्रीशैलम": "नंद्याल व आसपास", "ताडोबा": "चंद्रपुर", "संजय गांधी": "मुंबई-ठाणे", "इंद्रावती": "बीजापुर", "सिमलीपाल": "मयूरभंज", "भितरकनिका": "केंद्रपाड़ा", "पलामू": "लातेहार", "वाल्मीकि": "पश्चिम चंपारण", "दुधवा": "लखीमपुर खीरी", "राजाजी": "हरिद्वार-देहरादून", "फूलों की घाटी": "चमोली", "ग्रेट हिमालयन": "कुल्लू", "दाचीगाम": "श्रीनगर", "मानस": "चिरांग-बक्सा", "नामदफा": "चांगलांग" };
+const FACE = { tiger: "🐅", lion: "🦁", rhino: "🦏", elephant: "🐘", deer: "🦌", bird: "🦩", croc: "🐊", camel: "🦤", tree: "🌳", hill: "🐆" };
+const SPECIAL = { "साइलेंट वैली": "🐒", "मरु उद्यान": "🦤", "कुम्भलगढ़": "🐺", "सीतामाता": "🐿️", "माउंट आबू": "🐓", "कूनो": "🐆", "हेमिस": "🐆", "इंद्रावती": "🐃", "मानस": "🐃" };
+
+function Sanctuary() {
+  const [g, setG] = useState(0);
+  const [i, setI] = useState(0);
+  const region = g ? "राजस्थान" : "भारत";
+  const list = ECO["अभयारण्य"][region].split("\n").map((x) => x.split("|"));
+  const [name, coord, place, note, animal] = list[i];
+  const [lat, lon] = coord.split(",").map(Number);
+  const district = g ? place : DIST[name], state = g ? "राजस्थान" : place;
+  const face = SPECIAL[name] || FACE[animal];
+  const desert = name === "मरु उद्यान", wet = /सुंदरबन|भितरकनिका|केवलादेव|केइबुल|काजीरंगा/.test(name), hilly = lat > 30 || animal === "hill";
+  return (
+    <div>
+      <Reg g={g} set={(v) => { setG(v); setI(0); }} />
+      <Pick list={list.map((d) => d[0])} i={i} set={setI} />
+      <h3 className="text-2xl">{face} {name}</h3>
+      <Stage label={name + ", " + district + ", " + state + ": " + note}>{(rz) => <>
+        <Box x={0} y={20} w={260} d={260} h={24} c={desert ? "#e0a43a" : wet ? "#4fa36b" : "#3f8f4e"} />
+        {wet && <Box x={140} y={150} w={100} d={100} h={3} z={24} c="#1e88d2" />}
+        {hilly && <><Box x={10} y={30} w={80} d={70} h={34} z={24} c="#7d8f6a" /><Box x={28} y={46} w={44} d={38} h={34} z={58} c="#eef2ff" /></>}
+        {[[35, 130], [220, 60], [60, 250], [230, 140], [130, 40]].map(([x, y]) => <Tag key={x + "-" + y} rz={rz} x={x} y={y} z={24} icon={desert ? "🌵" : hilly ? "🌲" : wet ? "🌾" : "🌳"} />)}
+        <Tag rz={rz} x={130} y={165} z={26} icon={face} size={74} text={name} />
+        <Tag rz={rz} x={45} y={210} z={26} icon="📍" text={"जिला: " + district} />
+        <Tag rz={rz} x={215} y={235} z={26} icon="🗺️" text={"राज्य: " + state} />
+        <Tag rz={rz} x={140} y={85} z={70} text={"⭐ " + note} />
+      </>}</Stage>
+      <Card rows={[["राज्य", state], ["जिला", district], ["प्रसिद्ध", note], ["आवास", desert ? "मरुस्थल" : wet ? "आर्द्रभूमि / डेल्टा" : hilly ? "पहाड़ी वन" : "वन और घास के मैदान"]]} />
+    </div>
+  );
+}
+
+const P = {
+  "राजस्थान": [["थार मरुस्थल", 0, 20, 100, 260, 25, "#e0a43a", "लगभग 61% भाग; बरखान, हम्मादा, लूनी बेसिन; टेथिस का अवशेष", "🐪"], ["अरावली", 100, 20, 45, 260, 100, "#8a5a36", "लगभग 9%; प्राचीन वलित पर्वत, गुरु शिखर 1722 मी.", "⛰️"], ["पूर्वी मैदान", 145, 20, 115, 170, 18, "#4f9a52", "लगभग 23%; बनास-बाणगंगा की जलोढ़ मिट्टी", "🌾"], ["हाड़ौती पठार", 145, 190, 115, 90, 48, "#a8482e", "लगभग 7%; लावा की काली मिट्टी; कोटा, बूंदी, बारां, झालावाड़", "🪨"]],
+  "भारत": [["हिमालय", 0, 0, 260, 60, 100, "#7f9cc4", "नवीन वलित पर्वत; हिमाद्रि, हिमाचल, शिवालिक", "🏔️"], ["उत्तरी मैदान", 0, 60, 260, 55, 18, "#4f9a52", "जलोढ़; भाबर, तराई, बांगर, खादर", "🌾"], ["प्रायद्वीपीय पठार", 45, 115, 170, 185, 45, "#a8482e", "सबसे प्राचीन भूभाग; दक्कन लावा, खनिज", "⛏️"], ["तट व द्वीप", 215, 115, 45, 185, 10, "#1f9fd0", "पूर्वी-पश्चिमी तट; अंडमान-निकोबार, लक्षद्वीप", "🏝️"]],
+};
+function Land() {
+  const [g, setG] = useState("राजस्थान");
+  const [i, setI] = useState(0);
+  const list = P[g], cur = list[i];
+  return (
+    <div>
+      <Pick list={Object.keys(P)} i={Object.keys(P).indexOf(g)} set={(k) => { setG(Object.keys(P)[k]); setI(0); }} />
+      <Stage label={g + " के भौतिक प्रदेश"}>{(rz) => <>
+        {list.map(([n, x, y, w, d, h, c], k) => <Box key={n} x={x} y={y} w={w} d={d} h={h} z={i === k ? 22 : 0} c={i === k ? "#ff5d8f" : c} onClick={() => setI(k)} />)}
+        {list.map(([n, x, y, w, d, h, , , icon], k) => <Tag key={n} rz={rz} x={x + w / 2} y={y + d / 2} z={h + (i === k ? 24 : 2)} icon={icon} text={n} />)}
+      </>}</Stage>
+      <Pick list={list.map((x) => x[0])} i={i} set={setI} />
+      <Card rows={[[cur[0], cur[7]]]} />
+    </div>
+  );
+}
+
+function Lakes() {
+  const [g, setG] = useState(0);
+  const [i, setI] = useState(0);
+  const list = ECO["झीलें"][g ? "राजस्थान" : "भारत"].split("\n").map((x) => x.split("|"));
+  const [name, , place, note] = list[i];
+  return (
+    <div>
+      <Reg g={g} set={(v) => { setG(v); setI(0); }} />
+      <Pick list={list.map((d) => d[0])} i={i} set={setI} />
+      <Stage label={name + " झील"}>{(rz) => <>
+        <Box x={0} y={20} w={260} d={260} h={20} c="#3f8f5f" />
+        <Box x={40} y={70} w={180} d={160} h={8} z={20} c="#1e88d2" />
+        <Tag rz={rz} x={130} y={150} z={30} icon="⛵" size={50} text={name} />
+        <Tag rz={rz} x={50} y={250} z={22} icon="📍" text={g ? name + ", राजस्थान" : place} />
+        <Tag rz={rz} x={200} y={50} z={60} text={"⭐ " + note} />
+      </>}</Stage>
+      <Card rows={[["झील", name], ["पहचान", note]]} />
+    </div>
+  );
+}
+
+function Atlas() {
+  const [tab, setTab] = useState("नदियाँ");
+  const views = { "नदियाँ": Rivers, "बाँध": Dams, "अभयारण्य": Sanctuary, "झीलें": Lakes, "भौतिक प्रदेश": Land };
+  const names = [...Object.keys(views), "जलवायु", "सागर"];
+  const View = views[tab];
+  return (
+    <section className="a3">
+      <style>{A3CSS}</style>
+      <header className="ahead"><span className="badge">CET 2027</span><h2>भूगोल एटलस</h2><p>घुमाओ · देखो · याद करो</p></header>
+      <nav className="dock">{names.map((n) => <button key={n} onClick={() => setTab(n)} aria-pressed={tab === n} className={tab === n ? "on" : ""}><i>{{ "नदियाँ": "🏞️", "बाँध": "🌊", "अभयारण्य": "🐅", "झीलें": "💧", "भौतिक प्रदेश": "⛰️", "जलवायु": "🌦️", "सागर": "🐬" }[n]}</i>{n}</button>)}</nav>
+      {View && <View key={tab} />}
+      {tab === "जलवायु" && (
+        <div>
+          <h3 className="text-2xl mt-2 text-[#ffe9a3]">वर्षा पश्चिम से पूर्व बढ़ती है (लगभग, सेमी)</h3>
+          <Band items={[["18", 30, "#d99a2b", "जैसलमेर"], ["26", 45, "#c98a35", "बीकानेर"], ["36", 60, "#8f9a45", "जोधपुर"], ["60", 100, "#3f8f6e", "जयपुर"], ["95", 160, "#1f6fb8", "झालावाड़"]]} />
+          <h3 className="text-2xl mt-4 text-[#ffe9a3]">ऋतु चक्र</h3>
+          <Diagram3D rows={["ग्रीष्म: मार्च–जून (लू, आँधी)", "वर्षा: जून–सितम्बर (द.प. मानसून)", "मानसून वापसी: अक्टूबर–नवम्बर", "शीत: दिसम्बर–फरवरी (मावठ)"]} flow />
+          <Info title="📖 कम वर्षा क्यों?"><p>अरावली अरब सागर की मानसूनी शाखा के लगभग समानांतर है, इसलिए हवाएँ बिना अधिक वर्षा किए निकल जाती हैं। 50 सेमी समवर्षा रेखा राज्य को शुष्क पश्चिम और आर्द्र पूर्व में बाँटती है।</p></Info>
+          <Info title="🌡️ कोपेन वर्गीकरण"><p>BWhw: उष्ण मरुस्थलीय (पश्चिम) · BShw: अर्ध-शुष्क · Cwg: उप-आर्द्र (पूर्व) · Aw: उष्ण आर्द्र (दक्षिण)</p></Info>
+        </div>
+      )}
+      {tab === "सागर" && (
+        <div>
+          <Diagram3D rows={["भारत की नदियाँ कहाँ जाती हैं?"]} flow />
+          <Diagram3D rows={["अरब सागर: सिंधु, नर्मदा, तापी, माही, साबरमती", "बंगाल की खाड़ी: गंगा, ब्रह्मपुत्र, महानदी, गोदावरी, कृष्णा, कावेरी"]} flow />
+          <Info title="🌊 जलडमरूमध्य और चैनल"><p>पाक जलडमरूमध्य: भारत–श्रीलंका · 8° चैनल: मिनिकॉय–मालदीव · 9° चैनल: मिनिकॉय–शेष लक्षद्वीप · 10° चैनल: अंडमान–निकोबार</p></Info>
+          <Info title="🏝️ द्वीप"><p>अंडमान-निकोबार बंगाल की खाड़ी में; लक्षद्वीप अरब सागर में (प्रवाल द्वीप)। बैरन द्वीप पर सक्रिय ज्वालामुखी।</p></Info>
+          <Info title="💡 याद रखो"><p>पश्चिम बहने वाली = अरब सागर; डेल्टा की जगह एश्चुरी (नर्मदा, तापी)।</p></Info>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function Mahal() {
   const [tab, setTab] = useState("अनुच्छेद");
   const [find, setFind] = useState("");
@@ -1349,6 +1810,7 @@ export default function App() {
   const [haveli, setHaveli] = useState(false);
   const [school, setSchool] = useState(false);
   const [jila, setJila] = useState(false);
+  const [atlas, setAtlas] = useState(false);
   const [ans, setAns] = useState(load);
   const [drag, setDrag] = useState({ x: null, dx: 0 });
   useEffect(() => { try { localStorage.setItem("kathan", JSON.stringify(ans)); } catch (e) {} }, [ans]);
@@ -1369,7 +1831,7 @@ export default function App() {
     if (drag.dx > 70 && pos > 0) setPos(pos - 1);
     setDrag({ x: null, dx: 0 });
   };
-  const home = () => { setSub(null); setQuiz(null); setMahal(false); setHaveli(false); setSchool(false); setJila(false); };
+  const home = () => { setSub(null); setQuiz(null); setMahal(false); setHaveli(false); setSchool(false); setJila(false); setAtlas(false); };
   const item = quiz && quiz.list[pos];
   const got = item && ans[item.id];
   const ok = item && got === item.q[2];
@@ -1380,9 +1842,9 @@ export default function App() {
   return (
     <main className="max-w-2xl mx-auto px-4 pt-4 pb-16">
       <style>{CSS}</style>
-      {(sub || mahal || haveli || school || jila) && <button onClick={() => (quiz ? setQuiz(null) : home())} className="btn clay rounded-2xl px-4 py-2 mb-5 font-bold">← वापस</button>}
+      {(sub || mahal || haveli || school || jila || atlas) && <button onClick={() => (quiz ? setQuiz(null) : home())} className="btn clay rounded-2xl px-4 py-2 mb-5 font-bold">← वापस</button>}
 
-      {!sub && !mahal && !haveli && !school && !jila && (
+      {!sub && !mahal && !haveli && !school && !jila && !atlas && (
         <div>
           <header className="text-center relative">
             <Toran />
@@ -1395,6 +1857,7 @@ export default function App() {
           <div className="grid grid-cols-3 gap-3 my-6 text-center">
             {[[tried + "/" + every.length, "हल किए"], [right, "सही"], [score + "%", "स्कोर"]].map(([v, l]) => <div key={l} className="clay rounded-3xl py-3"><b className="text-2xl">{v}</b><p className="opacity-70">{l}</p></div>)}
           </div>
+          <button onClick={() => setAtlas(true)} className="key block arch w-full p-5 pt-10 mb-7 text-3xl font-bold" style={{ "--a": "#1f8fd0", "--b": "#0c3563" }}>🌊 भूगोल एटलस<span className="block text-base font-normal">नक्शा · नदियाँ · झील · अभयारण्य · जलवायु</span></button>
           <button onClick={() => setJila(true)} className="key block arch w-full p-5 pt-10 mb-7 text-3xl font-bold" style={{ "--a": "#c2245f", "--b": "#6e0c33" }}>🚂 जिला दर्शन<span className="block text-base font-normal">41 जिले · हर डिब्बे में उसकी पहचान</span></button>
           <button onClick={() => setSchool(true)} className="key block arch w-full p-5 pt-10 mb-7 text-3xl font-bold" style={{ "--a": "#0f8a6c", "--b": "#064a3b" }}>📚 पाठशाला<span className="block text-base font-normal">समझो · 3D आरेख · पाठ के प्रश्न</span></button>
           <div className="grid grid-cols-2 gap-5">
@@ -1414,6 +1877,7 @@ export default function App() {
       {haveli && <YojanaHaveli />}
       {school && <Pathshala />}
       {jila && <JilaDarshan />}
+      {atlas && <Atlas />}
 
       {sub && !quiz && (
         <div>
