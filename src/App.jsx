@@ -1527,6 +1527,13 @@ const A3CSS = `.a3{color:#eef4ff;margin:0 -10px;padding:12px;border-radius:32px;
 .a3 h3{background:linear-gradient(90deg,transparent,#8b5cf644,transparent);border-radius:99px;padding:8px}
 .a3 .ecard{color:#eef4ff;background:linear-gradient(145deg,#ffffff18,#ffffff06);border:1px solid #ffffff26;border-left:4px solid #5ff2d6;box-shadow:0 12px 30px #0006;backdrop-filter:blur(12px)}
 @media (prefers-reduced-motion:reduce){.a3>div{animation:none}}
+.a3.isfull{isolation:auto;overflow:visible}
+.a3.isfull>div{animation:none}
+.a3 .full3{position:fixed;inset:0;z-index:2147483000;margin:0!important;display:flex;flex-direction:column;gap:4px;overflow:hidden;background:#050817;color:#eef4ff;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+.a3 .full3 .frame{flex:1;min-height:0}
+.a3 .full3 .frame canvas{width:100%!important;height:100%!important;object-fit:contain;background:#0a0f2e!important}
+.a3 .full3 .hud{flex:none;justify-content:safe center}
+@media (orientation:landscape) and (max-height:520px){.a3 .full3 .flowx{display:none}}
 `;
 
 const Pick = ({ list, i, set }) => list.length > 3 ? (
@@ -1591,6 +1598,23 @@ function Scene3D({ mode, name, src, end, left = [], right = [], kind, info = [],
   const ref = useRef(null), cam = useRef({ a: -0.35, z: 1, play: true, x: null, t: 0 });
   const [play, setPlay] = useState(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   cam.current.play = play;
+  const box3 = useRef(null);
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    if (!full) return;
+    const el = box3.current, sec = el.closest(".a3"), old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (sec) sec.classList.add("isfull");
+    try { const r = (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); if (r) r.catch(() => {}); } catch (e) {}
+    const change = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) setFull(false); };
+    const esc = (e) => { if (e.key === "Escape") setFull(false); };
+    document.addEventListener("fullscreenchange", change); document.addEventListener("webkitfullscreenchange", change); document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("fullscreenchange", change); document.removeEventListener("webkitfullscreenchange", change); document.removeEventListener("keydown", esc);
+      document.body.style.overflow = old; if (sec) sec.classList.remove("isfull");
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+    };
+  }, [full]);
   const steps = cards || (mode === "river" ? ["⛰️ उद्गम: " + src, "🤝 सहायक: " + ([...left, ...right].slice(0, 3).join(", ") || "—"), "🌊 अंत: " + end]
     : mode === "dam" ? ["💧 पानी जमा", "🚪 गेट से निकासी", "⚡ बिजली / सिंचाई"] : ["🎯 कोर: सबसे सुरक्षित", "🟡 बफ़र: सीमित गतिविधि", icon + " " + name]);
   const [step, setStep] = useState(0);
@@ -1797,16 +1821,17 @@ function Scene3D({ mode, name, src, end, left = [], right = [], kind, info = [],
   }, [key]);
   const C = cam.current, btn = { padding: "6px 16px", borderRadius: 99, background: "#ffffff1f", fontWeight: 800 };
   return (
-    <div style={{ margin: "10px 0" }}>
+    <div ref={box3} className={full ? "full3" : ""} style={{ margin: "10px 0" }}>
       <div className="frame">
       <span className="chip">{chip || (mode === "river" ? "🏞️ " + name + " नदी" : mode === "dam" ? "🌊 " + name + " बाँध" : icon + " " + name)}</span>
-      <canvas ref={ref} width={1280} height={1200} role="img" aria-label={label} style={{ width: "100%", touchAction: "pan-y", cursor: "grab", borderRadius: 24, border: "1px solid #5ff2d655", boxShadow: "0 20px 60px #0009, 0 0 30px #5ff2d622", background: "linear-gradient(165deg,#0a0f2e,#1d2a6e 55%,#07101f)" }}
+      <canvas ref={ref} width={1280} height={1200} role="img" aria-label={label} style={{ width: "100%", touchAction: full ? "none" : "pan-y", cursor: "grab", borderRadius: 24, border: "1px solid #5ff2d655", boxShadow: "0 20px 60px #0009, 0 0 30px #5ff2d622", background: "linear-gradient(165deg,#0a0f2e,#1d2a6e 55%,#07101f)" }}
         onPointerDown={(e) => { C.x = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => { if (C.x !== null) { C.a -= (e.clientX - C.x) * 0.01; C.x = e.clientX; } }}
         onPointerUp={() => { C.x = null; setPlay(false); }} onPointerCancel={() => { C.x = null; }} />
       </div>
       <div className="flowx">{steps.map((x, i) => <div key={i} className={i === step ? "on" : ""} onClick={() => { setStep(i); setPlay(false); }}>{x}</div>)}</div>
       <div className="hud mt-2">
+        <button style={{ ...btn, background: "#27e0c0", color: "#04121f" }} onClick={() => setFull(!full)}>{full ? "✕ बंद करें" : "⛶ फुल स्क्रीन"}</button>
         <button style={btn} aria-label="घुमाएँ" onClick={() => { C.a += 0.5; setPlay(false); }}>⟲</button>
         <button style={btn} onClick={() => { C.tilt = (C.tilt || 0.93) > 0.8 ? 0.6 : (C.tilt === 0.6 ? 0.25 : 0.93); }}>🎥 एंगल</button>
         {(mode === "river" || mode === "dam" || mode === "park" || mode === "lake") && <button style={{ ...btn, background: rain ? "#2f8fff" : btn.background }} aria-pressed={rain} onClick={() => setRain(!rain)}>🌧️ मानसून</button>}
